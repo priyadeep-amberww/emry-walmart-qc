@@ -1,0 +1,57 @@
+{
+  "name": "walmart-ejd-qc",
+  "version": "2.0.0",
+  "description": "Walmart x Emery Jensen Distribution (EJD) - Automated QC Tool in Electron & ReactJS",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:electron": "tsc && vite build && electron-builder --win --x64",
+    "test": "esbuild test/backend_unit_test.ts --bundle --platform=node --outfile=test/runner.cjs && node test/runner.cjs",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "walmart",
+    "ejd",
+    "qc",
+    "electron",
+    "react",
+    "automation",
+    "playwright"
+  ],
+  "author": "Amber Worldwide LLC",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "axios": "^1.7.9",
+    "clsx": "^2.1.1",
+    "exceljs": "^4.4.0",
+    "jimp": "^0.22.12",
+    "lucide-react": "^0.475.0",
+    "papaparse": "^5.5.2",
+    "playwright": "^1.50.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^3.0.1",
+    "uuid": "^11.1.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/exceljs": "^1.3.0",
+    "@types/node": "^22.13.4",
+    "@types/papaparse": "^5.3.15",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6"
+  }
+}

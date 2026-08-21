@@ -1,0 +1,3824 @@
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>EJD Portal</title>
+    <script type="text/javascript">
+   	    //first check forms ticket if it doesn't exist the redirect to logout page
+   	    var formTicket = getCookieValue(".AUTHTICKET");
+   	    if (formTicket == "") {
+   		    window.history.forward(1);
+   	    }
+
+   	    function getCookieValue(cookieName) {
+
+   		    var name = cookieName + "=";
+   		    var cookieArray = document.cookie.split(';');
+
+   		    for (var i = 0; i < cookieArray.length; i++) {
+
+   		        var c = cookieArray[i];
+
+   		        while (c.charAt(0) == ' ')
+   		            c = c.substring(1);
+
+   		        if (c.indexOf(name) == 0)
+   		            return c.substring(name.length, c.length);
+   		    }
+
+   		    return "";
+   	    }
+    </script>
+
+    <!--data dog rum trial tag-->
+    <script>
+      try{
+      (function(h,o,u,n,d) {
+        h=h[d]=h[d]||{q:[],onReady:function(c){h.q.push(c)}}
+        d=o.createElement(u);d.async=1;d.src=n
+        n=o.getElementsByTagName(u)[0];n.parentNode.insertBefore(d,n)
+      })(window,document,'script','https://www.datadoghq-browser-agent.com/us3/v5/datadog-rum.js','DD_RUM')
+      window.DD_RUM.onReady(function() {
+        console.log("ddog onready start");
+
+        window.DD_RUM.init({
+          clientToken: 'pub89fcdb702f03b0981514472526dfc770',
+          applicationId: '16f6b6d9-ca83-4a0d-9732-7bb7727b10b2',
+          site: 'us3.datadoghq.com',
+          service: 'ejd-portal',
+          env: 'prod',
+          // Specify a version number to identify the deployed version of your application in Datadog 
+          //version: '1.0.0', 
+          allowedTracingUrls: ["https://ejdportal.com","https://whwebapps.aceservices.com"],
+          sessionSampleRate: 100,
+          sessionReplaySampleRate: 10,
+          trackUserInteractions: true,
+          trackResources: true,
+          trackLongTasks: true,
+          defaultPrivacyLevel: 'mask-user-input',
+          usePartitionedCrossSiteSessionCookie: true,
+          trackSessionAcrossSubdomains: true
+        });
+        console.log("ddog onready end");    
+        console.log("ddog env var set start");
+        var ddStoreNumber = window.top.getCookieValue("ActiveStoreNumber");
+        var ddUserId = window.top.getCookieValue("UserID");
+        var ddUserType = window.top.getCookieValue("UserType");
+
+        window.DD_RUM.setUser({
+            id: ddUserId,   
+            name: ddUserId,
+            storeNumber: ddStoreNumber,
+            userType: ddUserType,        
+        });
+ 
+       console.log("ddog env var set end");
+      })
+      }
+      catch(ex){
+        console.log("ddog error");
+      }
+    </script>
+
+        
+    <link href="/masterBundles/MasterStyles?v=yGIhKcSJ2MkjDXEY_A9KA4-mtOOb0HTVfHOUzVEV0DU1" rel="stylesheet"/>
+
+    <script src="/masterBundles/MasterScripts?v=DLjX_5QzoVpN7K5C_GtTdTl9gL-arK_0P8j-I2dBo4k1"></script>
+
+
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.15.2/css/all.css" integrity="sha384-yJpxAFV0Ip/w63YkZfDWDTU6re/Oc3ZiVqMa97pi8uPt92y0wzeK3UFM2yQRhEom" crossorigin="anonymous" />
+
+</head>
+<body style="background-color:#efefef;">
+    <form method="post" action="./AppHost.aspx?p=Home" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZEbWbSwuR_dM_McvEi7ScfiiZPpRBYnvCWm4PWo4QMDRRLZKYA2&amp;t=638901356248157332" type="text/javascript"></script>
+
+<link class='Telerik_stylesheet' type='text/css' rel='stylesheet' href='/WebResource.axd?d=urCACUaUZeT6oPoIZXShbpGEulV28ofchUoTscq8SVmV0AqqGZJRGI9MvTp6WSyILzA8yZnNDvbK05d3CF70uM29jMBQR0RTh54JgFQ0beZsInrG0&amp;t=638210626860000000' /><link class='Telerik_stylesheet' type='text/css' rel='stylesheet' href='/WebResource.axd?d=Nhf6TpUj19KZ9rhEj2xtdYYBwjTBdR9NuaBQZLY5jRVuE99hi8qkxHvd5CPLF-ctlwqLVSVpNZTZF9jNtTLVNNp4Ru8ZV9mPSfu10G_R56-Qtvlf0&amp;t=638210626860000000' />
+<script src="/ScriptResource.axd?d=NJmAwtEo3Ipnlaxl6CMhvuE6rIo0gjT1FBnsc6Ap6XTL_GPna-KXdMHrEOmOFM3n5BPe68jgBUoGy-OMz-k8Xa6ag4MGbeShuRi1t1wNIO7SvzPMcJRwCsHjisgPWLQ0Oqk75a85GRAeHN0p1dz_4OJT6Tk1&amp;t=5c0e0825" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=dwY9oWetJoJoVpgL6Zq8OI6SOg1vF0lIzsft6lwtiyrHhCNtGQGwh_PbkTwWaia8XwlRnSoDF2iEOkhZd346iqZy_-FiVh814XjOBkkOmRYEgtisz_4l-fXPaXxIW6Lz2VpGljssNhEhqT78qP3IpaynCtw1&amp;t=5c0e0825" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=TDVjdgRbdvNAY3tnbizUcBt9zvtA0PFgc3ktQzLGouzmxzpSjImN7ESLgLMbdakYZE1JwiVoVNlX1YG4Q_71bZshPtHZ31Ibi5wxH0NYVfup2peo0&amp;t=16fec49d" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=mbGZm65DzNC0tMTq0ElbcWJIqCnqD-jmQPsth4nCx0XtXRxJTzX7bvS2kjUOCmNvbE-m0doIH6LLbKeJMIPNkxV9xGWbJeUGBqmADW9v2ZpN9eDg6L8Ooqg-p72E6CM6lb6wbQ2&amp;t=16fec49d" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=uZyysmNAhs23bID72ZUaSqWMAf-WcZ4TVG9LfSvAVvL70ALcqj4XNSSvfyqelivhKCLxuwVDFNzWeskglHFDuRAfBC92oHbvFNI6k4rDnMkvNC-jVOeIie5Zp6rMNT4vEvnew4W1f-G013o1mCSkIJ4kW4w1&amp;t=16fec49d" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=sF8Y0c2qLAfpveBK9gLo7G3TcqhdFMK-MbhFFyRj64pxw34gdINyJnt_a9Dg_7Hpzo635UNjDwzDc2CugeBuI_zHMtcfPXgV9lGGxbBjWdsymNr-0&amp;t=16fec49d" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=jsREEuQJotslNUdHnktdppbnSq2GMlya_7MAp6LuBTfVefneWxAhvKC2HMqMVAF7SrnFpOmwspC4y1WFZkN5G38C4DGPrzd4jtdd1czAnUL7j5uT-hRFOkd33KjcLiKEHxJHoA2&amp;t=16fec49d" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=cmIcXiVJ__exjjpjrN730k4fQ1Nks1tKx87LSNuxuOqjlMIILqOG_jR8Zwfrs16MzPUhoVeHZ6cz1pLJ9rx5AEDZ9A-YDGcL0kYr9Gio3D1gfbXGnZjgfCcoWV3qkK9-_MMKiA2&amp;t=16fec49d" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=utaAJrK4EroNO-KNr3p19Mu2MrFbjCWRgpObZC0oMc9jiFuKKgchgURhktXnKY-Cw6c2J4LgjYy1R0BpCOxOrXbixJRc6IHPtKLl3vrrN1R6lye3y7hefqyT0zerXvPSDMxExw2&amp;t=16fec49d" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=FGD9e41F7Rs4Aq_qjud2S7ihz2WXiP3WNxln-LAwMdfTCopQd---U8h29QMTt4MYuAtby4K9XceYLsTj5Q_oZneKUYHUuLJQj7P2HHpboqVVRh67lgE2dntJ6YFTrwNLKVBsE-z3TOjstSkTeS_NL48W7NU1&amp;t=16fec49d" type="text/javascript"></script>
+<script src="Controls/SkuByUpc.asmx/js" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CB58812E" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="jz9YZtj59cmhgn3aGXhKhCbkSivoVD/XWacNNibISPL4BW44dM9J66vD4ghXrb2KZQDGAz4TatUIns6R3fo60eZNNF6Zwn8+FNATvP1LPfasYhdV7s9iznR+J/0veh6I7b/fHf/NH8nKXOkZVyNinU7OxzWRe4jBN2njXj5b+vu1Pa5C9+6fpoOfEMxl/PiGmqnLgSK06cIgYWH7Srh5TDbKIxtF7OxcmJt6NmwpBPKRV30Xk/MOl/AoL/xzJPV1aN0jZaKf0hYI0j589YwPqQsFht9ahozoin+/OFlude9sE4zhZBjOyPxRrgwmmPPiVvH1BFfXxGd8IKnpUT6XV75k4+FmjnetMWykytWahHo5LGzemBDP2/AWRZCsdgSezXFuq0Ew4LFSgOhty/S7MRp8JHOEDWnNOmoxu/9GvSGbgF4bAc0Aq2pDh4E5uFr3HOdaI0Mw4TYjMALpUnlIE1sVmqZDj95dmvYZyb3v6VJJ6ilP5wX0xlN8WUnnvRigviS9yF7EJ5g6/CoEmUUiJKvYxVQK4hk/mD3Or1EKxHrX7MZgD59QhXZANR/nPquV81iA2butYbr8lbm0mkeI6T16U/p4Cly/ReKEiHr2AhAi/iWalszDdM0BZzsKobnQ8mwNGntEcpADn4NCk2DKuikxJ+yMdE9pwPJ/O/p03U3wkVpBRswaWIVXsOwOwgtngu9lSYdjPGbVhmBS00JJBYIEoEj6+ZXl5iIlP/gUgBwy0v6ICydFgNex36yN9TeAadK0lo5pWbBlpxkUW7U2tKkMUUpTOEEYc3nL9BTf4SChXIT6pKJ2zbYgBElGP7jPE9jQYHaaFL5CEQmxXUbmJV9rF15/BDWWjXEStyH3wipB2cDJhC35Dc+gbbvZnvHEVLxoRMWGIh+tsmLuuvOajvKo+n1GWmiwusX+9JFHpQWulAQ2OhlWgFZiKDZ7GlSTDryNZJvlv9UdJneM/CK48soEUguxkwLu/poAZ+Fuwp4PxwanUylLr9EwJXts3EeNY10+HtZC9Cof1U2hq3W6waYSWETBWy8XRULLGUP992vGScmukszCK8VjcDhuq93m2RRHdrz38IRNZivTzrU39xqk6rzatuO+lcxEqReRTf/1W9asHNhpFpuXJObzgjd7NieAtQVKj+Yau3OPLD4cSSLFRnIDpQ7IIrQxUj6Ye+AV4MCIy7rXlRN4NXuu5ZuWlaUiVxw8hLJiSxUR05S7JinOqU2osy3eAbSPHrVrHkvXG9MsAJzJPZUcp2A663jzC/+SYiBMpcQcJ4OmVCAm8Uf0A1I/uKE7bsJglbRHtF7Cad77Trz4QlOgvobsnjQSfV3Rgvuco9hSVeTn1Hk1b3fs3hGQ0iDfNbG5vmFTDMyKQNASLLIk/rKk5HmFCC/M/huN/HlW9izp8Znzbi3SFJOErEFymRKgQ7utHyMlHOKWxJPq/cNw7pJS5HjmsstwkA2NsmuNMlO7L6hbnsF4kZ0wXsTCrnL7gWTuwOLSFZnL35o6oCGCGxt3ngTws1aeGxUTld72uhO851963Aiqb4joQcQ=" />
+</div>
+        <div>
+  
+  <!--  Debug -->
+
+   
+            <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$scriptman', 'form1', ['tctl00$footer$updContactUs','footer_updContactUs','tctl00$updSessionPopup','updSessionPopup','tctl00$updModal','updModal','tctl00$awhStoreSelPopup$ctl00$awhStoreSelPopup$telAjaxPanel1Panel',''], ['ctl00$footer$btnSumbitTrigger','footer_btnSumbitTrigger'], [], 90, 'ctl00');
+//]]>
+</script>
+
+
+            <script type="text/javascript">
+
+               
+
+
+                var topWindow = window;
+                if (window.top != window.self) {
+                    topWindow = window.top;
+                }
+
+
+                $(document).ready(function () {
+                                   
+                });
+
+
+                //"<= System.Configuration.ConfigurationSettings.AppSettings["SessionWarningTime"].ToString()%>";
+                var sessionTimeout = "180"; //60 minutes
+                var sessionTimeoutWarning = sessionTimeout - 5; //55 minutes
+                var timeOnPageLoad = new Date();
+                var sessionWarningTimer = null;
+                var countDownClock = null;
+          
+
+                //aspx ajax event called every postback
+                function pageLoad() {
+
+                    //StartSessionTimer();
+                }
+
+                function StartSessionTimer() {
+
+                    if (sessionWarningTimer) {
+                        clearTimeout(sessionWarningTimer);
+                        sessionWarningTimer = null;
+                    }
+
+                    if (countDownClock) {
+                        clearInterval(countDownClock);
+                        countDownClock = null;
+                    }
+
+                    sessionWarningTimer = setTimeout("SessionWarning()", parseInt(sessionTimeoutWarning) * 60 * 1000);                    
+                }
+
+                function SessionWarning() {
+
+                    OpenPopup('sessionTimeoutPopup');
+                    countDownClock = setInterval("SessionCountDown()", 1000);
+                }
+
+                //Session timeout
+                function RedirectToLogoutPage() {
+                    $('#btnEndSession').click();
+                }
+
+                function SessionCountDown() {
+
+                    var min = document.getElementById("timerLabelMin").innerHTML;
+                    var sec = document.getElementById("timerLabelSec").innerHTML;
+
+                    if (sec > 0) {
+                        sec = sec - 1;
+                    }
+
+                    if (sec == 0) {
+                        sec = 59;
+                        min = min - 1;
+                    }
+
+                    document.getElementById("timerLabelSec").innerHTML = sec;
+
+                    if (sec < 10) {
+                        document.getElementById("timerLabelSec").innerHTML = "0" + sec.toString();
+                    }
+
+                    if (min < 0) {
+                        min = 0;
+                        document.getElementById("timerLabelSec").innerHTML = "00";
+                        clearInterval(countDownClock);
+                        RedirectToLogoutPage();
+                    }
+
+
+                    document.getElementById("timerLabelMin").innerHTML = min;
+                }
+
+
+                function timer(time, update, complete) {
+                    var start = new Date().getTime();
+                    var interval = setInterval(function () {
+                        var now = time - (new Date().getTime() - start);
+                        if (now <= 0) {
+                            clearInterval(interval);
+                            complete();
+                        }
+                        else update(Math.floor(now / 1000));
+                    }, 100); // the smaller this number, the more accurate the timer will be
+                }
+
+                function CloseSessionTimer() {
+                    Closepopup('sessionTimeoutPopup');
+                    StartSessionTimer();
+                }
+
+                function ShowAlertBox(title, msg) {
+                    if (title == '')
+                        $('#lblPopupTitle').text("EJD Error");
+                    else
+                        $('#lblPopupTitle').text(title);
+                    OpenPopup("popupAlertMaster");
+                    document.getElementById('modalContentAlertMaster').innerHTML = "<div style='padding-top:20px; padding-left:10px; width:100%; '>" + decodeURIComponent(msg) + "</div>";              
+                }
+
+            </script>
+
+       
+         
+             
+
+<style>
+    .disable {
+        opacity: 0.4;
+    }
+
+    .btnSearchByDepartment {
+        width: 150px;
+        font-size: 14px;
+        color: #fff;
+    }
+    /*********************************************/
+
+    .side-by-side {
+        float: left;
+        /*border: 1px solid red;*/
+    }
+
+    .searchBoxAlign * {
+        float: left;
+    }
+
+    .searchBoxMiddle {
+        margin-left: 20px;
+        padding-top: 3px;
+    }
+
+    .subContainer {
+        clear: both;
+        padding-top: 10px;
+        width: 1020px;
+        margin: auto;
+    }
+
+    .wishList {
+        text-decoration: none;
+        color: white;
+        float: left;
+        width: 50px;
+        padding-top: 3px;
+        padding-left: 10px;
+    }
+
+    .grnButton {
+        width: 100px;
+    }
+    /*CSS To add in arrows to a div element*/
+
+    /*.user-options {
+        background: none repeat scroll 0 0 #eeeeee;
+        margin-top: 25px;
+        padding: 0 0 0 10px;
+        position: absolute;
+        width: 125px;
+        z-index: 999;
+        border: solid #cccccc 1px;
+        margin-left: -24px;
+    }
+
+        .user-options:after, .user-options:before {
+            bottom: 100%;
+            left: 50%;
+            border: solid transparent;
+            content: " ";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .user-options:after {
+            border-color: rgba(238, 238, 238, 0);
+            border-bottom-color: #eeeeee;
+            border-width: 15px;
+            margin-left: -15px;
+        }
+
+        .user-options:before {
+            border-color: rgba(204, 204, 204, 0);
+            border-bottom-color: #cccccc;
+            border-width: 16px;
+            margin-left: -16px;
+        }*/
+
+    .listTypeNone {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    li a, .dropbtn {
+        display: inline-block;
+        color: white;
+        padding: 13px 10px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    li.dropdown {
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        min-width: 160px;
+        z-index: 1;
+        background-color: #efefef;
+        border-left: 1px solid #999;
+        border-right: 1px solid #999;
+        border-bottom: 1px solid #999;
+        -webkit-box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+        -moz-box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+        box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+    }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+            .dropdown-content a:hover {
+                background-color: #19bae4;
+                color: #fff;
+            }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+.dropdown-two {
+  cursor: pointer;
+  display: none;
+  position: absolute;
+  left: 208px;
+  top: 30px;
+
+  min-width: 140px;
+  background-color: #efefef;
+  -webkit-box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+  -moz-box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+  box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+}
+
+.dropdown:hover .dropdown-one{
+    display: block;
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    text-align: left;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+    .dropdown-one:hover .dropdown-two{
+        display:block;
+        min-width: 160px;
+        top: 40px;
+    }
+
+    .dropdown-one:hover, .dropdown-two a:hover{
+        background-color: #19bae4;
+        color: #fff;
+        padding: 12px 16px;
+}
+    .container {
+        font-size: 14px;
+        background-color: #0c3a60;
+        color: white;
+        font-weight: bold;
+        height: 110px;
+    }
+
+    .moveRight {
+        float: right;
+    }
+
+    .floatLeft {
+        float: left;
+    }
+
+    .CVbtnSettings {
+        color: white;
+        background-color: #26A65B;
+        border-color: transparent;
+        padding: 10px;
+        width: 100px;
+    }
+
+    .homBtn {
+        padding: 8px 10px;
+    }
+
+    .navItemAlignment {
+        padding: 13px 10px;
+    }
+
+    .activeStore {
+        margin-left: 20px;
+    }
+
+    .subHeading {
+        color: rgb(210, 210, 210);
+        font-weight: normal;
+    }
+
+    .nopadding {
+        padding: 0;
+    }
+
+    .arrowMargin {
+        margin-left: 2px;
+    }
+
+    .cartLabel {
+        margin-top: 10px;
+        margin-left: 4px;
+    }
+
+    .navItemStyle {
+        text-decoration: none;
+        color: #fff;
+        cursor :pointer;
+    }
+
+    .UserNameLbl {
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .width108{
+        width: 108px;
+    }
+
+
+</style>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var nStores = $('#hdnNumberOfChainStores').val();
+
+        if (nStores == "1") {
+            $('#storeControl').css({ "cursor": "default" });
+        }
+
+        $('#header_searchBox_searchBox').focus();
+
+        toggleCustomerView();
+    });
+
+    function ActiveStoreClick() {
+
+        var nStores = $('#hdnNumberOfChainStores').val();
+
+        if (nStores != "1") {
+            $('#btnClearSearch').click();
+            OpenPopup('storeSelectPopup');
+        }
+    }
+
+    function EndStoreSessionClick() {
+        $('#inputEndStoreSession').click();
+    }
+
+    function ClearSearchBox() {
+        $('#header_searchBox_searchBox').val("");
+    }
+
+    function isMSDS_Digit(event) {
+
+        var keyCode = (event.which) ? event.which : event.keyCode
+
+        if (keyCode > 31 && (keyCode < 48 || keyCode > 57) && (keyCode < 96 || keyCode > 105))
+            return false;
+
+        if (keyCode == 13) {
+            event.preventDefault();
+            MSDSRedirect();
+            return false;
+        }
+
+        return true;
+    }
+
+    function OpenMSDSPopup(popupId) {
+
+        var popuptopmargin = ($('#' + popupId).height() + 10) / 2;
+        var popupleftmargin = ($('#' + popupId).width() + 10) / 2;
+        $('#' + popupId).css({ 'margin-left': -popupleftmargin, 'left': '50%' });
+        $('#' + popupId).css({ 'margin-top': -popuptopmargin, 'top': '50%' });
+        $('body').append('<div id="fade"></div>');
+        $('#fade').css({ 'filter': 'alpha(opacity=40)' }).fadeIn();
+        $('#' + popupId).draggable({ handle: '.modalHeader' });
+        $('#' + popupId).fadeIn();
+
+        $('#inpSKU').focus();
+
+    }
+
+    function MSDSRedirect() {
+        var sku = document.getElementById('inpSKU').value;
+
+        var pattern = /^(?=(?:.{5}|.{7}|.{12})$)[0-9]*$/;
+
+        if (pattern.test(sku)) {
+            if (sku.length == 12) {
+                Ace.WhPort.Master.Website.Controls.SkuByUpc.GetSkuByUpc(sku, onRetrieveSuccess, onRetrieveFailure);
+            }
+            else {
+                var msdslink = document.getElementById('msdsLink');
+
+                var url = "https://ace.infotrac.net/getmsds.aspx?SKU=";
+
+                msdslink.href = url + sku;
+                msdslink.click();
+
+                CloseMSDSPopup();
+            }
+        }
+        else {
+            document.getElementById('msdsValidationText').style.display = "block";
+        }
+    }
+    function onRetrieveSuccess(obj) {
+        var pattern = /^(?=(?:.{5}|.{7})$)[0-9]*$/;
+        if (pattern.test(obj)) {
+            var msdslink = document.getElementById('msdsLink');
+
+                var url = "https://ace.infotrac.net/getmsds.aspx?SKU=";
+
+                msdslink.href = url + obj;
+                msdslink.click();
+
+                CloseMSDSPopup();
+        }
+        else {
+            $('#msdsValidationText').text("A SKU associated with the following UPC could not be found");
+            document.getElementById('msdsValidationText').style.display = "block";
+        }
+    }
+
+    function onRetrieveFailure(obj) {
+        $('#msdsValidationText').text("A SKU associated with the following UPC could not be found");
+        document.getElementById('msdsValidationText').style.display = "block";
+    }
+    function CloseMSDSPopup() {
+        document.getElementById('inpSKU').value = "";
+        document.getElementById('msdsValidationText').style.display = "none";
+        Closepopup('msdsPopup');
+    }
+
+    function openMenuList() {
+        $('#menu').show();
+        $('#divUpArrow').show();
+        $('#spanMenu').css({ "border": "1px solid #072239" });
+    }
+
+    function closeMenuList() {
+        $('#menu').hide();
+        $('#divUpArrow').hide();
+        $('#spanMenu').css({ "border": "1px solid #0c3a60" });
+    }
+    function openFinMenuList() {
+        $('#Finmenu').show();
+        $('#divFinUpArrow').show();
+        $('#spanFinMenu').css({ "border": "1px solid #072239" });
+    }
+
+    function closeFinMenuList() {
+        $('#Finmenu').hide();
+        $('#divFinUpArrow').hide();
+        $('#spanFinMenu').css({ "border": "1px solid #0c3a60" });
+    }
+
+    function openUserMenu() {
+        $('#menu2').show();
+        $('#divUpArrow2').show();
+        $('#spanMenu2').css({ "border": "1px solid #072239" });
+    }
+
+    function closeUserMenu() {
+        $('#menu2').hide();
+        $('#divUpArrow2').hide();
+        $('#spanMenu2').css({ "border": "1px solid #0c3a60" });
+    }
+
+    function setCustomerViewMode(obj) {
+        if (obj.value == 'Go to CV') {
+            $(obj).val('Exit CV');
+            $(obj).css('background-color', '#96281B');
+            localStorage.setItem("CustomerMode", "ON");
+        }
+        else {
+            $(obj).val('Go to CV');
+            $(obj).css('background-color', '#26A65B');
+            localStorage.setItem("CustomerMode", "OFF");
+        }
+    }
+    function toggleCustomerView() {
+        var t = "";
+        t = window.localStorage.getItem("CustomerMode");
+        if (t != null && t != '') {
+            if (t == 'OFF') {
+                $('#btnCustomerView').val('Go to CV');
+                $('#btnCustomerView').css('background-color', '#26A65B');
+            }
+            else if (t == 'ON') {
+                $('#btnCustomerView').val('Exit CV');
+                $('#btnCustomerView').css('background-color', '#96281B');
+            }
+        }
+        else {
+            $('#btnCustomerView').val('Go to CV');
+            $('#btnCustomerView').css('background-color', '#26A65B');
+        }
+    }
+
+    function planoGramClick() {   
+            var loggedStoreNumber = '';
+            var configURL='http://planogram.aceservices.com/EJDSSO/Default.aspx?storenumber={0}&amp;page=pogbysku';
+            var planogramURL_Modified = configURL.replace("{0}", loggedStoreNumber).replace("&amp;", "&");
+            window.open(planogramURL_Modified);             
+    }
+
+    function CloseItemDetail() {
+        try {
+            if (localStorage !== undefined && localStorage.getItem("WhItemDetailLoaded") !== null) {
+                //open the item detail again and close it.if any errors suppress it, dont want signout to be stopped.
+                var popWnd = window.open("", "WhItemDetailLoaded", 'toolbar=no,status=no,menubar=no,scrollbars=no,resizable=no,left=2000, top=2000, width=0, height=0, visible=none');
+                popWnd.close();
+            }
+        }
+        catch (ex) { }
+    }
+
+</script>
+
+
+<div id="header_headerDiv" class="container">
+    <div class="subContainer">
+        <div class="side-by-side">
+            <a href="AppHost.aspx?p=Home" onclick="ClearSearchBox();">
+                <img id="header_MainLogo" alt="Emery Jensen Distribution" src="Images/header_emery_jensen_logo.png" alt="Emery Jensen Distribution" /></a>
+        </div>
+        <div class="side-by-side searchBoxMiddle">
+            <div class="searchBoxAlign">
+                
+
+<script type="text/javascript">
+
+    var typeAheadFieldName;
+
+    $(document).ready(function () {
+        var isEZEcom = '';
+        
+        if (isEZEcom == 'N') {
+            IntializeSearchBox("#contentMainPlaceHolder_homeSearchbox_SearchBox");
+            IntializeSearchBox("#header_ProductSearchBox_SearchBox");
+            FocusEndSearchBox();
+        }
+    });
+
+    function FocusEndSearchBox() {
+        var tempQuery = $("#header_ProductSearchBox_SearchBox").val();
+        $("#header_ProductSearchBox_SearchBox").val('');
+        $("#header_ProductSearchBox_SearchBox").val(tempQuery);
+        $("#header_ProductSearchBox_SearchBox").focus();
+    }
+
+    function SearchOnClick() {
+        ("#header_ProductSearchBox_SearchBox").autocomplete("search");
+    }
+
+    function CallSearch(overrideQuery, overrideFilterQuery, typeaheadField) {
+
+        var target = event.target || event.srcElement;
+        var searchBoxId = '#' + target.id
+        var query = "";
+        var filterQuery = "";
+
+        //check if its the main search box in the header that was clicked on or hit enter
+        if (searchBoxId == "#header_ProductSearchBox_hourglass" || searchBoxId == "#header_ProductSearchBox_SearchBox") {
+            searchBoxId = "#header_ProductSearchBox_SearchBox";
+            query = $("#header_ProductSearchBox_SearchBox").val();
+        }
+        //check if its the smaller Search Product search box that was clicked on or hit enter
+        else if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_hourglass" || searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+            searchBoxId = "#contentMainPlaceHolder_homeSearchbox_SearchBox";
+            query = $("#contentMainPlaceHolder_homeSearchbox_SearchBox").val();
+        }
+
+        //when clicking on a typeahead from either search box, query won't be set because it doesn't enter the above if/else if statement
+        //overrideQuery contains the typeahead that was clicked on
+        if (overrideQuery) {
+            query = overrideQuery;
+        }
+
+        //overrideFilterQuery gets set when selecting a typeahead that isn't a Popular term
+        if (overrideFilterQuery) {
+            filterQuery = overrideFilterQuery;
+        }
+
+        //puts query in header search box
+        window.parent.$("#header_ProductSearchBox_SearchBox").val(query);
+        window.parent.$("#header_ProductSearchBox_SearchBox").focus();
+
+        if (query != "") {
+
+            if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+                $(searchBoxId).val("");
+                window.parent.$("#header_searchBox_searchBox").val(query);
+                window.parent.$('#header_searchBox_searchBox').focus();
+            }
+            else
+                $('#header_searchBox_searchBox').focus();
+
+            $('#header_ProductSearchBox_hdnTypeAheadValue').val("N");
+            $("#header_ProductSearchBox_hdnGetTypeaheadResultsFlag").val("N");
+
+            var link = document.getElementById('callSearch');
+            var queryKey = new Object();
+
+            query = query.replace(/\"/g, "\\\"");
+            if (typeaheadField == "Vndr_Tx" || typeaheadField == "gbi_Level3") {
+                query = "";
+            }
+            queryKey.QueryText = query;
+
+            //Check if the filter query has a value.
+            if (filterQuery) {
+                if (typeaheadField == "Vndr_Tx" || typeaheadField == "gbi_Level3") {
+                    queryKey.Prefilter = [filterQuery]
+                } else {
+                    queryKey.FilterQuery = filterQuery;
+                }
+            }
+            else {
+                queryKey.FacetList = null;
+            }
+
+            //Passing the value typeaheadfield to build sorting in ProductResults
+            //E.g. queryKey.TypeaheadField = "Level3Desc_s"
+            if (typeaheadField && typeaheadField != "Keyword") {
+                queryKey.TypeaheadField = typeaheadField;
+            }
+            else {
+                queryKey.TypeaheadField = "";
+            }
+
+            var string = JSON.stringify(queryKey);
+            link.href = "WhProductSearch/ProductResults.aspx?q=" + encodeURIComponent(JSON.stringify(queryKey));
+            link.click();
+
+            //Select all text after they searched for an item.
+            document.getElementById("header_ProductSearchBox_SearchBox").focus();
+            document.getElementById("header_ProductSearchBox_SearchBox").select();
+        }
+    }
+    //Auto complete functions
+    function StartLevel3() {
+        try {
+
+            var target = event.target || event.srcElement;
+            var searchBoxId = '#' + target.id
+
+            if ($(searchBoxId)[0]) {
+                var oSuggest = $(searchBoxId)[0].autocompleter;
+                oSuggest.findValue();
+                return false;
+            }
+        } catch (ex) {
+
+            //ShowAlertBox("EJD Search", An unexpected error occured, Please call EJD Care Center');            
+        }
+    }
+
+    function KeyDownHandler() {
+        if (event.keyCode == 13) {
+
+            var target = event.target || event.srcElement;
+            var searchBoxId = '#' + target.id
+            var itemSelected = $(".ui-state-focus").length;
+
+            // cancel the default submit 
+            event.returnValue = false;
+            event.cancel = true;
+
+            //Hide the menu list when they hit the Enter Key
+            $(".ui-autocomplete").hide();
+
+            if (itemSelected) {
+                if ($('#header_ProductSearchBox_hdnTypeAheadValue').val() == "Y" && itemSelected > 0) {
+                    $(searchBoxId).trigger("select");
+                }
+                else {
+                    CallSearch();
+                }
+            }
+            else {
+                CallSearch();
+            }
+        }
+        else {
+            $("#header_ProductSearchBox_hdnGetTypeaheadResultsFlag").val("Y");
+        }
+    }
+
+    function KeyUpHandler() {
+    
+    }
+
+    function findValue(li) {
+        if (!!li.extra)
+            var sValue = li.extra[0];
+        // otherwise, let's just display the value in the text box
+        else
+            var sValue = li.selectValue;
+    }
+
+    function selectItem(li) {
+        findValue(li);
+    }
+
+    function IntializeSearchBox(searchBoxId) {
+
+        $(searchBoxId).autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "Controls/ProductSearchTypeahead.ashx",
+                    dataType: "json",
+                    data: {
+                        typeAheadQuery: request.term
+                    },
+                    success: function (data) {
+                        if ($("#header_ProductSearchBox_hdnGetTypeaheadResultsFlag").val() == "Y") {
+
+                            typeAheadFieldName = "";
+
+                            response($.map(data, function (item) {
+                                return {
+                                    displayHeading: 'Popular Search Terms',
+                                    label: item.QueryText,
+                                    searchField: item.SearchField,
+                                    searchQuery: item.FilterQuery,
+                                    highlighttext: item.HighlightText.replace(/<h>/g, "<span class='typeaheadHighlight'>").replace(/<\/h>/g, "</span>"),
+                                }
+                            }));
+                        }
+                    },
+                    error: function (data) {
+                        //ShowAlertBox("EJD Search Error", "An error occurred while processing your request. Please contact EJD Care Center to process request.");
+                    }
+                });
+            },
+            delay: 40,
+            minLength: 3,
+            close: function () { typeAheadFieldName = ""; $('#header_ProductSearchBox_hdnTypeAheadValue').val("N"); },
+            focus: function (event, ui) {
+
+                event.preventDefault();
+
+                var listItemID = event.currentTarget.id;
+
+                if ($('#' + listItemID + ':hover').length == 0) {
+                    $(searchBoxId).val(ui.item.label);
+                }
+
+                $('#header_ProductSearchBox_hdnTypeAheadValue').val("Y");
+            },
+            select: function (event, ui) {
+                typeAheadFieldName = ui.item.searchField;
+                event.preventDefault();
+                var query = ui.item.label;
+                var filterQuery;
+                $(searchBoxId).val(query);
+
+                if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+                    $(searchBoxId).val("");
+                    window.parent.$("#header_ProductSearchBox_SearchBox").val(ui.item.label);
+                    window.parent.$("#header_ProductSearchBox_SearchBox").focus();
+                }
+
+                query = query.replace(/\"/g, "\\\"");
+
+
+                $(searchBoxId).autocomplete("close");
+                $('#header_ProductSearchBox_hdnTypeAheadValue').val("N");
+                $("#header_ProductSearchBox_hdnGetTypeaheadResultsFlag").val("N");
+
+                if (typeAheadFieldName != "Keyword") {
+                    filterQuery = ui.item.searchQuery;
+                }
+
+                CallSearch(query, filterQuery, ui.item.searchField);
+                
+            },
+
+            open: function (event, ui) {
+                if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+                    $(searchBoxId).autocomplete("widget").css("margin-right:", "50px");
+                    $(searchBoxId).autocomplete("widget").css("width", "400px");
+                }
+                else {
+                    // $(searchBoxId).autocomplete("widget").css("")
+                }
+
+            },
+            //add custom html to render the type ahead
+        }).data("ui-autocomplete")._renderItemData = function (ul, item) {
+
+            if (item.searchField == "Vndr_Tx") {
+                item.displayHeading = "Vendors";
+            }
+            else if (item.searchField == "gbi_Level3") {
+                item.displayHeading = "Categories";
+            }
+            else if (item.searchField == "Exp100Query") {
+                item.displayHeading = "100 Character Test";
+            }
+
+            if (typeAheadFieldName != item.searchField && item.displayHeading !== "") {
+
+                typeAheadFieldName = item.searchField;
+
+                return $("<li></li>").data("item.autocomplete", item).append("<div class='typeAheadHeading'>" + item.displayHeading + "</div>")
+                    .append("<a>" + item.highlighttext + "</a>")
+                    .appendTo(ul);
+            }
+            else {
+                return $("<li></li>").data("item.autocomplete", item).append("<a>" + item.highlighttext + "</a>").appendTo(ul);
+            }
+
+
+        };
+
+        if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+            $(searchBoxId).autocomplete("option", "position", { my: "left bottom", at: "left top", collision: "flip" });
+        }
+    }
+
+    function ShowRelScores(flag) {
+        if (flag == "Y") {
+            $(".relevancyScore").css("display", "block");
+        }
+        else {
+            $(".relevancyScore").css("display", "none");
+        }
+    }
+
+</script>
+<style>
+    .glbSearchBox{
+    width:445px;
+    height:32px;
+    font-size:14px;
+}
+    .typeaheadHighlight{
+        font-weight:bold;
+        color:#0c3a60;
+    }
+
+    .glbSearchBox-hourglass{
+        background-color:#19bae4;
+        padding:6px 10px;
+        cursor:pointer;
+    }
+
+    .typeAheadHeading{
+        color:#ababab;        
+        display:inline-block;
+        width:100%;
+        font-size:14px; 
+        font-weight:400;    
+        padding-top:5px !important;     
+        padding-bottom:5px !important; 
+        font-style:normal;   
+        font-family:Arial;   
+    }
+
+    .typeAheadHeadingText{
+        display:inline-block;
+        width:60px;
+    }
+
+    .typeAheadHeadingLine{
+         display: inline-block;
+         width: 320px; 
+         margin-left:15px;
+         margin-bottom:3px;
+         height: 1px;
+         background-color: #ababab;
+    }
+
+    em{
+        font-weight:bold;
+        font-style:normal;
+        color:#0c3a60;       
+    }
+
+   
+
+</style>
+
+<div id="divSearchControl">
+    <input type="hidden" name="ctl00$header$ProductSearchBox$hdnTypeAheadValue" id="header_ProductSearchBox_hdnTypeAheadValue" />
+    <input type="hidden" name="ctl00$header$ProductSearchBox$hdnGetTypeaheadResultsFlag" id="header_ProductSearchBox_hdnGetTypeaheadResultsFlag" />
+    <input name="ctl00$header$ProductSearchBox$SearchBox" type="text" maxlength="100" id="header_ProductSearchBox_SearchBox" class="glbSearchBox" onkeydown="KeyDownHandler();" onclick="StartLevel3(); this.focus(); this.select();" />
+    <img id="header_ProductSearchBox_hourglass" class="glbSearchBox-hourglass" onclick="CallSearch();" src="Images/header_search_icon.png" />
+    <a href="ProductResults.aspx" class="displayNone" id="callSearch" target="iframeContent"></a>
+</div>
+
+            </div>
+        </div>
+        <div class="side-by-side">
+            <a href="AppHost.aspx?p=WishList" onclick="ClearSearchBox();" class="wishList">Wish List</a>
+        </div>
+        <div class="moveRight">
+            <input type="button" id="btnCustomerView" value="Go to CV" class="CVbtnSettings" onclick="setCustomerViewMode(this)" />
+        </div>
+    </div>
+    <div class="subContainer">
+        <div class="side-by-side homBtn">
+            <a href="AppHost.aspx?p=Home" onclick="ClearSearchBox();">
+                <img src="Images/header_home_icon.png" /></a>
+        </div>
+        <div class="side-by-side">
+            <ul class="listTypeNone">
+                <li class="dropdown floatLeft">
+                    <a href="javascript:void(0)" class="dropbtn">PRODUCT MGMT</a>
+                    <div class="dropdown-content">
+                        <a href="AppHost.aspx?p=BrowseCatalog" onclick="ClearSearchBox();">Browse Catalog</a>
+
+                        
+                            <div class="dropdown-one">
+	                            <div id="link1" class="dItem" href="#">
+		                            Disaster Items
+		                            <div class="dropdown-two">
+			                            
+			                            <a href="AppHost.aspx?p=QuickLists&id=1">Flood</a>
+			                            
+			                            <a href="AppHost.aspx?p=QuickLists&id=2">Hurricane</a>
+			                            
+			                            <a href="AppHost.aspx?p=QuickLists&id=3">Snow</a>
+			                            
+			                            <a href="AppHost.aspx?p=QuickLists&id=4">Tornado</a>
+			                            
+		                            </div>
+	                            </div>
+                            </div>
+                        
+
+                        <a href="AppHost.aspx?p=NewItems">New Items</a>
+                        <a href="AppHost.aspx?p=QuantityBuys">Quantity Buys</a>
+                        <a href="AppHost.aspx?p=EventPlanner">Promotions</a>
+                        <a href="https://www.emeryjensencontent.com/wp-login.php?fromportal=true&nextpage=tool-repair" target="_blank">Tool Repair</a>
+                        <a href="AppHost.aspx?p=VendorListing">Vendor Listing</a>
+                        <a href="http://ejd.chemicalsearch.net/" target="_blank">Chemical Look up</a>
+                        <a href="#" onclick="OpenMSDSPopup('msdsPopup');">MSDS</a>
+                        <a href="https://www.emeryjensencontent.com/wp-login.php?fromportal=true&nextpage=recall" target="_blank">Product Recalls & Stop Sale</a>
+                        <a href="AppHost.aspx?p=BinTag">Request Bin Tag</a>
+                        <a href="AppHost.aspx?p=PriceTicket">Request Price Ticket</a>
+                        <span id="header_retailPriceMgmt"><a href="AppHost.aspx?p=RetailPriceMgmt" >Retail Price Management</a></span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="side-by-side">
+            <ul class="listTypeNone">
+                <li class="dropdown floatLeft">
+                    <a href="javascript:void(0)" class="dropbtn">ORDER MGMT</a>
+                    <div class="dropdown-content">
+                        <a href="AppHost.aspx?p=OrderStatus">Order Status</a>
+                        <a href="AppHost.aspx?p=ManageDocs">Shipping Documents</a>
+
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="side-by-side navItemAlignment">
+            <a href="https://www.emeryjensencontent.com/wp-login.php?fromportal=true&nextpage=news" target="_blank" class="navItemStyle">NEWS</a>
+        </div>
+        <div class="side-by-side">
+            <ul class="listTypeNone">
+                <li class="dropdown floatleft">
+                    <a href ="javascript:void(0)" class="dropbtn">PLANOGRAMS</a>
+                    <div class="dropdown-content">
+                        <a id="aPlanogram"  onclick="planoGramClick();" class="navItemStyle">View Planograms</a>
+                        <span id="header_assortmentOrderspan"><a href="AppHost.aspx?p=AssortmentPlanner">Order Planograms</a></span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+         <div class="side-by-side navItemAlignment">
+            <a href="https://www.emeryjensencontent.com/wp-login.php?fromportal=true&nextpage=train" target="_blank" class="navItemStyle">HELP</a>
+        </div>
+        <div class="side-by-side">
+            <ul class="listTypeNone">
+                <li class="dropdown floatLeft">
+                    <a href="javascript:void(0)" class="dropbtn">MY ACCOUNT</a>
+                    <div class="dropdown-content">
+                        <a href="AppHost.aspx?p=DeliveryInfo">Delivery Schedule</a>
+                        <a href="AppHost.aspx?p=Statements">Statement & Invoice Documents</a>
+                        <a href="AppHost.aspx?p=Payments">Payment Processing</a>
+                        <a href="AppHost.aspx?p=Claims">Claims Processing</a>
+                        <a href="AppHost.aspx?p=PCNs">Price Change Notifications</a>
+                        <a id="header_reportLink" href="http://adw.acehardware.com/ibi_apps/bip/portal/EJD_Store?IBToken=2csifZyT4H1QmlsGTuSUh38WH%2fBFsM%2bALn7xdlCOU9YZdeLZemBbywHpP9PkLSaW6Oz8%2btlQ8PwLsC5No0hok2wrh0e6Pt31xGSkaekKeBM%3d" target="_blank">Reports</a>
+                        <a href="https://www.emeryjensencontent.com/wp-login.php?fromportal=true&nextpage=savings" target="_blank">SAVINGSource</a>
+                        <a href="AppHost.aspx?p=OtherForms">Other Forms</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div id="storeControl" class="side-by-side" onclick="ActiveStoreClick();">
+            <span class="subHeading">Active Store<img src="../Images/header_active_store_arrow.png" class="arrowMargin" /></span>
+            <br />
+            <span id="header_lblActiveStore"></span>
+        </div>
+        <div class="moveRight">
+            <div class="side-by-side" onmouseover="openUserMenu();" onmouseout="closeUserMenu();">
+                <ul class="listTypeNone">
+                    <li class="dropdown floatLeft">
+                        <a href="javascript:void(0)" class="dropbtn subHeading nopadding width108">Hello<img src="../Images/header_user_control_arrow.png" class="arrowMargin" />
+                            <br />
+                            <span id="header_lblUserName" title="Chris Jericho" class="UserNameLbl">Chris Jeri...</span>
+                        </a>
+                        <div class="dropdown-content">
+                            
+                            <span id="header_userMain"><a href="AppHost.aspx?p=UserMaintenance">User Maintenance</a></span>
+                            
+                            
+                            
+                            
+                            <a href="AppHost.aspx?p=Signout" onclick="CloseItemDetail();">Sign Out</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div id="cart23" class="side-by-side">
+                <a href="AppHost.aspx?p=ShoppingCart" onclick="ClearSearchBox();" class="navItemStyle">
+                    <img src="Images/header_shopping_cart_icon.png" class="arrowMargin"/>
+                    <span class="moveRight cartLabel">Cart</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="msdsPopup" class="modalWindow">
+        <div class="modalHeader">
+            <div class="modalTitle" style="width: 500px;">Material Safety Data Sheet (MSDS) Lookup</div>
+            <input id="btnMSDSCloseX" type="button" value="X" onclick="CloseMSDSPopup();" class="modalXBtn" />
+        </div>
+        <div class="modalContainer">
+            <div class="clearboth20"></div>
+
+            <label style="font-weight: bold; font-size: 18px; float: left; margin-top: 2px; margin-left: 250px; color: #333;">SKU/UPC:</label>
+            <input id="inpSKU" type="text" onkeydown="return isMSDS_Digit(event);" style="width: 300px; height: 20px; float: left; margin-left: 10px; font-size: 16px;" />
+            <label id="msdsValidationText" style="color: red; display: none; margin-top: 5px; float: left; margin-left: 10px;">Enter a SKU that is 5 or 7 digits (OR) UPC that is 12 digits.</label>
+
+            <div class="clearboth20"></div>
+        </div>
+        <div class="modalFooter">
+            <div class="clearboth20"></div>
+            <input id="btnMSDSCancel" type="button" value="Cancel" onclick="CloseMSDSPopup();" class="btnGray" />
+            <input id="btnMSDSLookup" type="button" value="OK" onclick="MSDSRedirect();" class="btnBlue" />
+            <a id="msdsLink" href="#" class="displayNone" target="_blank"></a>
+            <div class="clearboth20"></div>
+        </div>
+    </div>
+
+
+</div>
+
+
+
+            
+
+<style>
+    .side-by-side {
+        float: left;
+    }
+
+    .emeryJensonLogo {
+        float:left;
+        margin:0;
+        position:absolute;
+        top:50%;
+        transform:translateY(-50%);
+    }
+
+    .subContainerBottomDiv {
+        height:40px;
+        float:left;
+        padding-top: 10px;
+        width: auto;
+        margin: auto;
+    }
+
+    .subContainerLeftDiv {
+        width:220px;
+        float:left;
+        position:relative;
+        height:110px;
+        clear:both;
+        margin:auto;
+    }
+
+    .EZEcomText {
+        color: white;
+        text-align:right;
+        font-size:1.7em;
+    }
+
+    .listTypeNone {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    li a, .dropbtn {
+        display: inline-block;
+        color: white;
+        padding: 13px 10px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    li.dropdown {
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        min-width: 160px;
+        z-index: 1;
+        background-color: #efefef;
+        border-left: 1px solid #999;
+        border-right: 1px solid #999;
+        border-bottom: 1px solid #999;
+        -webkit-box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+        -moz-box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+        box-shadow: 2px 2px 3px #a3a3a3, -2px 2px 3px #a3a3a3;
+    }
+
+    .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        font-size: 14px;
+        font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+        background-color: #19bae4;
+        color: #fff;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .EZEcomContainer {
+        font-size: 14px;
+        background-color: #009BBB;
+        color: white;
+        font-weight: bold;
+        height: 110px;
+    }
+
+    .moveRight {
+        float: right;
+    }
+
+    .floatLeft {
+        float: left;
+    }
+
+    .homBtnEZEcom {
+        padding-left:0;
+        padding-right:10px;
+        padding-top:8px;
+        padding-bottom:8px;
+    }
+
+    .navItemAlignment {
+        padding: 13px 10px;
+    }
+
+    .subHeading {
+        color: #FFFFFF;
+        font-weight: normal;
+    }
+
+    .paddingright {
+        padding-left: 0;
+        padding-right: 5.4px;
+        padding-bottom: 0;
+        padding-top: 0;
+    }
+
+    .arrowMargin {
+        margin-left: 2px;
+    }
+
+    .navItemStyle {
+        text-decoration: none;
+        color: #fff;
+        cursor :pointer;
+    }
+
+    .UserNameLbl {
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .width108 {
+        width: 108px;
+    }
+
+    .ezEcomTextDiv {
+        margin:auto;
+        float:left;
+        height:40px;
+        padding-top:11px;
+        width:auto;
+        letter-spacing: 3.5px;
+    }
+
+    .nopadding {
+        padding: 0;
+    }
+
+    .centerEZEcomDiv {
+        width:955px;
+        margin-left:auto;
+        margin-right:auto;
+        height:110px;
+    }
+
+    .stackedDiv {
+        float:right;
+        height:110px;
+        width:660px;
+    }
+
+</style>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var nStores = $('#hdnNumberOfChainStores').val();
+
+        if (nStores == "1") {
+            $('#storeControl').css({ "cursor": "default" });
+        }
+
+    });
+
+    function ActiveStoreClick() {
+
+        var nStores = $('#hdnNumberOfChainStores').val();
+
+        if (nStores != "1") {
+            $('#btnClearSearch').click();
+            OpenPopup('storeSelectPopup');
+        }
+    }
+
+    function EndStoreSessionClick() {
+        $('#inputEndStoreSession').click();
+    }
+
+    function openUserMenu() {
+        $('#menu2').show();
+        $('#divUpArrow2').show();
+        $('#spanMenu2').css({ "border": "1px solid #072239" });
+    }
+
+    function closeUserMenu() {
+        $('#menu2').hide();
+        $('#divUpArrow2').hide();
+        $('#spanMenu2').css({ "border": "1px solid #0c3a60" });
+    }
+
+    function CloseItemDetail() {
+        try {
+            if (localStorage !== undefined && localStorage.getItem("WhItemDetailLoaded") !== null) {
+                //open the item detail again and close it.if any errors suppress it, dont want signout to be stopped.
+                var popWnd = window.open("", "WhItemDetailLoaded", 'toolbar=no,status=no,menubar=no,scrollbars=no,resizable=no,left=2000, top=2000, width=0, height=0, visible=none');
+                popWnd.close();
+            }
+        }
+        catch (ex) { }
+    }
+
+</script>
+
+
+
+
+
+            
+              
+
+
+
+
+    <script>
+        $(document).ready(function () {         
+            var scheduledDate = new Date("3/4/2018 23:59:00")
+            var presentDate = new Date();
+            if (scheduledDate > presentDate)
+                $('#divMaintenanceAlert').show();
+            else
+                $('#divMaintenanceAlert').hide();
+            var dspromostartdate = new Date("10/16/2021 00:00:00");
+            var dspromoenddate = new Date("10/27/2021 23:59:00");
+            if (dspromoenddate > presentDate && dspromostartdate <= presentDate) {
+                $('#divDropshipPromotion').css('visibility', 'visible');
+            }
+            else {
+                $('#divDropshipPromotion').css('visibility', 'hidden');
+            }
+            var searchbox = document.getElementById('contentMainPlaceHolder_homeSearchbox_SearchBox');
+            var hourglass = document.getElementById('contentMainPlaceHolder_homeSearchbox_hourglass');
+
+            searchbox.className = "homeSearchBox";
+            hourglass.className = "homeHourGlass";
+
+            StartSessionTimer();
+
+            OpenLoadingGif('divProcessing');
+            $('#header_searchBox_searchBox').val("");
+
+            var sessionActiveStore = "";
+
+            if (sessionActiveStore == "" || sessionActiveStore == null) {
+                OpenPopup('storeSelectPopup');
+            }
+            else {
+                var hdnRedirectURL = $('#contentMainPlaceHolder_hdnRedirectURL').val();
+                var isHomePage = $('#contentMainPlaceHolder_hdnIsHomePage').val();
+
+                if (isHomePage == "Y") {
+                    //hide loading icon and display home page
+                    document.getElementById('iframeAppHost').src = "WhHomePage";
+                    CloseLoadingGif('divProcessing');
+                }
+                else {
+                    document.getElementById('iframeAppHost').src = hdnRedirectURL;
+                }
+
+            }
+
+            $('#back-to-top').click(function () {
+                $('body,html').animate({
+                    scrollTop: 0
+                }, 400);
+                return false;
+            });
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 50) {
+                    $('#back-to-top').fadeIn();
+                } else {
+                    $('#back-to-top').fadeOut();
+                }
+            });
+
+        });
+
+        function pageLoad() {
+            //StartSessionTimer();
+        }
+
+        //Defect # 22382 - Chrome browser to V61.0.3163.79 - Start
+        function GetIframeDocHeight(iframeId) {
+            var D = document.getElementById(iframeId).contentWindow.document;
+            return Math.max(
+                D.body.scrollHeight, D.documentElement.scrollHeight,
+                D.body.offsetHeight, D.documentElement.offsetHeight,
+                D.body.clientHeight, D.documentElement.clientHeight
+            );
+        }
+        //Defect # 22382 - Chrome browser to V61.0.3163.79 - End
+
+
+        //use if global footer is outside iframe
+        function resizeIframe(keepPrevHeight) {
+
+            StartSessionTimer();
+
+            $('#divframeContent').show();
+            $('#homePageContent').hide();
+
+            var iframeAppHostId = "iframeAppHost";
+            var newheight;
+
+            //reset frame height to zero to prevent chrome from keeping previous height
+            if (keepPrevHeight === "true") {
+                var prevHeight = document.getElementById(iframeAppHostId).height;
+                document.getElementById(iframeAppHostId).height = 0;
+                document.getElementById(iframeAppHostId).height = prevHeight;
+            }                
+            else {
+                document.getElementById(iframeAppHostId).height = 0;
+            }
+        
+            newheight = GetIframeDocHeight(iframeAppHostId);
+            document.getElementById(iframeAppHostId).height = (newheight) + "px";
+
+            CloseLoadingGif('divProcessing');
+        }
+
+        function OpenLoadingGif(popupid) {
+            $('#' + popupid).show();
+        }
+
+        function CloseLoadingGif(popupid) {
+
+            $('#' + popupid).hide();
+        }
+
+        function OpenEventQuickView() {
+            
+            OpenPopup('popupEventQuickView');
+            return;
+        }
+        function CloseEventQuickview() {
+            document.getElementById('iframeEventQuickView').src = "about:blank";
+            Closepopup('popupEventQuickView');
+        }
+
+
+        // Use Message API to resize iframe from react pages, check origin to prevent XSS attacks
+        const origin = 'https://ejdportal.com/';
+
+        window.addEventListener("message", (event) => {
+            if (event.origin + '/' !== origin) {
+                console.warn("Untrusted origin:", event.origin);
+                return;
+            }
+
+            if (event.data.type === "resizeIframe") {
+                resizeIframe('false');
+            }
+        });
+
+    </script>
+
+<style>
+
+#fade {
+    display: none; /* Hidden as default */
+    background: #000;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .40;
+    z-index: 0;
+}
+        
+#iframeAppHost{
+    min-width:990px;
+    min-height:300px;
+    margin:0px auto;
+    display:block;
+    border:none;
+    overflow:auto;
+}
+ 
+#divProcessing {
+    display:none;
+    position: absolute;
+    z-index: 99999;
+    float:left;    
+    width:990px;
+    height:300px;
+    margin-left:40%;
+    margin-top:5%;
+}
+
+img{
+	border:none;
+	}
+	
+     	.glbBrowseCatalogArrow{
+		text-decoration:none; color:#0d3a61;
+		}
+		
+		.glbBrowseCatalogArror:hover{
+		text-decoration:underline;
+		}
+
+     	.glbHeaderBrowseCatalog{
+		text-decoration:none; color:#0d3a61;
+		}
+		
+		.glbHeaderBrowseCatalog:hover{
+		text-decoration:underline;
+		}
+
+        .homeSearchProductBox{
+            width:160px;
+            height:32px;
+            font-size:16px;
+			padding-left:5px;
+            float:left;			
+            border:1px solid #333;
+        }
+
+        .homeSearchEventBox{
+            width:185px;
+            height:32px;
+            font-size:16px;
+			padding-left:5px;
+            float:left;			
+            border:1px solid #333;
+        }
+
+        .homeSearchHead{
+            /*margin:0 auto;
+            width:660px;*/
+            margin-top:8px;
+        }
+    .homeEventSearch {
+    }
+        .homeSearchBox{
+            width:180px;
+            height:29px;
+            font-size:16px;
+			padding-left:5px;
+            float:left;			
+            border:1px solid #c8c8c8;
+        }
+
+        .homeHourGlass{
+            background-color:#1ABBE4;
+            padding:5px 10px 5px 11px;
+            float:left;
+            cursor:pointer;
+            margin-left:-1px;
+        }
+
+       .homeHourGlass:hover{  
+    background-color:#20cffb;    
+}
+
+        .homeP1{
+            margin-top:5px;
+            font-size:24px; 
+            color:#0c3a60;
+        }
+
+        .homeP2{
+            margin-top:20px;
+            font-size:18px; 
+            color:#333; 
+        }
+
+        .homeAnchor{
+            text-decoration:none; 
+            color:#19bae4;
+        }
+
+    .homeAnchor:hover{
+        text-decoration:underline;
+    }
+
+     	.homeAnchor2{
+		text-decoration:none; color:#0d3a61;
+		}
+		
+		.homeAnchor2:hover{
+		text-decoration:underline;
+		}
+		
+        .a:visited{
+            color:#333;
+        }
+
+        
+        .columns
+        {
+            width: 901px;  margin: 0 auto;
+        }
+
+        .contentLeft 
+        {
+            width: 449px; 
+            height: 550px;
+            float:left;
+            border-right: 1px solid #d5d5d5;
+        }
+
+        .contentLeftBox
+        { width: 450px; height: 600px; float: left; }
+        
+        .contentLeftH3
+        {
+            font-size:medium;
+            font-weight:normal;
+        }
+
+        .contentLeftH2
+        {
+            font-size:36px;
+            color:#19bae4;
+            font-weight:bold;
+            letter-spacing:-1px;
+        }
+
+        .contentRight 
+        {
+            width: 450px; 
+            height: 550px;
+            float:left;
+        }
+
+        .contentRightH3
+        {
+            font-size:medium;
+            font-weight:normal;
+        }
+
+        .contentRightH2
+        {
+            font-size:36px;
+            color:#0c3a60;
+            font-weight:bold;
+            letter-spacing:-1px;
+        }
+
+
+        .homeSearchEventHead{
+            margin:0 auto;
+        }
+
+        .homeSearchProductHead{
+            margin:0 auto;
+        }
+
+        .contentSearchBox
+        {
+            width:445px;
+            height:32px;
+            font-size:16px;
+            color:#333;
+            padding-left:5px;
+            border:1px solid #19bae4;
+        }
+
+        .horizontalLine
+        {
+            width: 350px; 
+            height: 1px;
+            margin-top:20px;
+            margin-left:50px;
+            margin-top:20px;
+            padding-top:20px;
+            border-top: 1px solid #d5d5d5;
+        }
+        .taskBox
+        {
+            float:left;
+            margin-right:14px;
+            margin-left:60px;
+            font-size:22px;
+            color:#7A7A7A;
+            font-weight:bold;
+            letter-spacing:-1px;
+        }
+
+    .contentSearchBox-hourglass{
+        background-color:#19bae4;
+        padding:6px 10px;
+        cursor:pointer;
+    }
+
+    .contentSearchBox-hourglass:hover{
+        background-color:#20cffb;   
+    }
+
+    .homeclear{
+        clear:both;
+    }
+
+    a.homenolink {
+        text-decoration:none;
+        color:inherit;
+    }
+  
+    a:hover.homenolink {
+        text-decoration:none;
+        color:none;
+    }
+
+    .btnHomeLightBlue {
+        width: 235px;
+        text-align: center;
+        color: #fff;
+        background-color: #19bae4;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        float: left;
+        padding-top:5px;
+        padding-bottom:10px;
+        margin-left:18px;
+        margin-top:7px;
+    }
+
+    .btnHomeDarkBlue:hover{               
+        background-color:#125082;   
+    }
+
+    .btnHomeDarkBlue {
+        width: 235px;
+        text-align: center;
+        color: #fff;
+        background-color: #0C3A60;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        float: left;
+        padding-top:5px;
+        padding-bottom:10px;
+        margin-left:18px;
+        margin-top:7px;
+    }
+
+    .btnHomeLightBlue:hover{  
+        background-color:#20cffb;    
+    }
+
+    .homeEventsEndingSoon {
+        background-color: #ffffb7;
+        border: 1px solid #dbd99b;
+        width: 1014px;
+        padding-left: 11px;
+        margin: 0 auto;
+        margin-bottom:10px; 
+    }
+
+    .homeEventsEndingSoon p {
+        text-align:left;
+    }
+    
+    .homeEventAlertHeading {
+
+    }
+
+    .homeEventAlertLink {
+
+    }
+
+    .alertArrow {
+        float: right;
+        margin-top: -16px;
+        margin-right: 40px; 
+    }
+    .dealColumn
+    {
+        width: 990px;  
+        height: 180px;
+        margin: 0 auto;
+        
+    }
+    .dealContentLeft 
+    {
+        width: 330px; 
+        height: 180px;
+        float:left;
+    }
+
+    .dealContentLeftH3
+    {
+        font-size:medium;
+        font-weight:normal;
+        padding: 20px 0;
+    }
+
+    .dealContentLeftH2
+    {
+        font-size:36px;
+        color:#0c3a60;
+        font-weight:bold;
+        letter-spacing:-1px;
+    }
+    .dealContentCenter
+    {
+        display: table;
+        width: 330px; 
+        height: 180px;
+        float:left;
+        
+    }
+
+    .dealContentCenterH3
+    {
+        font-size:medium;
+        font-weight:normal;
+        display: table-cell;
+        vertical-align: middle;
+    }
+    .dealItemDesc
+    {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .dealContentCenterH2
+    {
+        font-size:36px;
+        color:#0c3a60;
+        font-weight:bold;
+        letter-spacing:-1px;
+    }
+    .dealContentRight 
+    {
+        width: 330px; 
+        height: 180px;
+        float:right;
+    }
+
+    .dealContentRightH3
+    {
+        font-size:medium;
+        font-weight:normal;
+        padding: 20px 0;
+    }
+
+    .dealContentRightH2
+    {
+        font-size:36px;
+        color:#0c3a60;
+        font-weight:bold;
+        letter-spacing:-1px;
+    }
+    .dealLine
+    {
+        width: 250px; 
+        height: 1px;
+        margin: 0 auto;
+        margin-top:0px;        
+        margin-bottom:5px;
+        border-top: 1px solid #d5d5d5;
+    }
+    .PopupOuter {
+    border: 1px solid #c6c6c6;
+    background-color: #fff;
+    display: none;
+    position: absolute;
+    -webkit-box-shadow: 0px 0px 20px #000;
+    -moz-box-shadow: 0px 0px 20px #000;
+    box-shadow: 0px 0px 20px #000;
+    z-index: 9999999;
+    }
+    .PopupTitleBox {
+    border-bottom: 1px solid #c6c6c6;
+    background-color: #efefef;
+    height: 52px;
+    width: 100%;
+    }
+    .PopupTitle {
+    font: bold 17px Arial;
+    padding-top: 14px;
+    padding-left: 14px;
+    float: left;
+}
+
+.modalXBtn{
+    float:right;
+    margin-top:12px; 
+    margin-right:10px; 
+    background-color:#0c3a60; 
+    width:32px; 
+    height:27px;  
+    border:1px solid #062035; 
+    color:#fff;
+    cursor:pointer;
+}
+
+.modalXBtn:hover{
+        background-color:#125082; 
+}
+.ButtonClass
+{
+    cursor: pointer;
+}
+.ButtonText{
+    cursor:pointer;
+    color:#dd2222;
+}
+.ButtonText:hover{
+    color:#19bae4;
+}
+.alignTableToCenter{
+    width: 990px;
+    color: white;
+    max-height:150px;
+}
+
+    .divShadow {
+        -webkit-box-shadow: 0 8px 6px -6px black;
+        -moz-box-shadow: 0 8px 6px -6px black;
+        box-shadow: 0 8px 6px -6px black;
+    }
+
+    .divPromoBadge {
+        position: absolute;
+        margin-bottom: 0;
+        font-weight: 400;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        cursor: pointer;
+        background-image: none;
+        border: 1px solid transparent;
+        padding: 1px 12px;
+        font-size: 14px;
+        line-height: 1.42857143;
+        border-radius: 4px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        color: #fff;
+        background-color: #ff3c36;
+        border-color: #d43f3a;
+        bottom: 85px;
+        left: 310px;
+        width: 105px;
+        transform: rotate(10deg);
+    }
+    
+    .alertMessage{
+        font-size: 16px;
+    }
+
+    .alertDates{
+        font-size: 16px;
+    }
+
+    .back-to-top.btn-lg {
+    position: fixed;
+    bottom: 30%;
+    right: 0;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    height: 35px;
+    width: 50px;
+    padding: 0 0 15px 0;
+    background-color: #f8f9fa;
+    }
+
+    .back-to-top.btn-lg:hover {
+        background: #0c3a60;
+    }
+
+    .back-to-top.btn-lg:hover .fa-arrow-up:before, .back-to-top.btn-lg:hover span {
+        color: #fff;
+    }
+
+    .back-to-top .fa-arrow-up {
+        margin-top: 10px;
+    }
+
+    .back-to-top .fa-arrow-up:before {
+        color: #0c3a60;
+        font-size: 18px;
+        margin-left: 16px;
+    }
+
+    .back-to-top span {
+        margin-top: 2px;
+        display: block;
+        font-size: 12px;
+        color: #000;
+        margin-left: 15px
+    }
+
+    #back-to-top {
+        display: none;
+        margin-right: 20px;
+        text-decoration: none;
+    }
+
+</style>
+
+    <div id="homePageContent" style="text-align:center; display:none; background-color:#ffffff; padding-bottom:25px;">
+
+        <div class="clearboth20" style="padding-top:15px;"></div>
+
+    
+        
+        
+       
+         <div id="divMaintenanceAlert">
+            <img  src="Images/alert_maintenance_image_1.png?t=639228749253432063" />            
+        </div>  
+
+        
+
+        <div class="columns">
+
+            <div class="contentLeft">
+
+                <div class="contentLeftH3">
+
+                    <div class="homeP2"><a href="AppHost.aspx?p=BrowseCatalog" target="_parent" class="homenolink">View & Order General Product</a></div>
+                    <div class="contentLeftH2"><a href="AppHost.aspx?p=BrowseCatalog" target="_parent" class="homenolink homeAnchor">REPLENISHMENT</a></div>
+                    <div><a href="AppHost.aspx?p=BrowseCatalog" target="_parent"><img src="Images/catalog.png"/></a></div>
+                    <div class="homeP2"><a href="AppHost.aspx?p=BrowseCatalog" target="_parent" class="homenolink">Check out which products we offer <img src="Images/replenishment_catalog.png" style="vertical-align:middle"/></a></div>
+                    <div class="horizontalLine" style="padding-bottom:10px;"></div>
+                    <div class="taskBox">Search<br />Product</div>
+                    <div class="homeSearchHead" style="padding-bottom:57px;">
+
+<script type="text/javascript">
+
+    var typeAheadFieldName;
+
+    $(document).ready(function () {
+        var isEZEcom = '';
+        
+        if (isEZEcom == 'N') {
+            IntializeSearchBox("#contentMainPlaceHolder_homeSearchbox_SearchBox");
+            IntializeSearchBox("#header_ProductSearchBox_SearchBox");
+            FocusEndSearchBox();
+        }
+    });
+
+    function FocusEndSearchBox() {
+        var tempQuery = $("#header_ProductSearchBox_SearchBox").val();
+        $("#header_ProductSearchBox_SearchBox").val('');
+        $("#header_ProductSearchBox_SearchBox").val(tempQuery);
+        $("#header_ProductSearchBox_SearchBox").focus();
+    }
+
+    function SearchOnClick() {
+        ("#contentMainPlaceHolder_homeSearchbox_SearchBox").autocomplete("search");
+    }
+
+    function CallSearch(overrideQuery, overrideFilterQuery, typeaheadField) {
+
+        var target = event.target || event.srcElement;
+        var searchBoxId = '#' + target.id
+        var query = "";
+        var filterQuery = "";
+
+        //check if its the main search box in the header that was clicked on or hit enter
+        if (searchBoxId == "#header_ProductSearchBox_hourglass" || searchBoxId == "#header_ProductSearchBox_SearchBox") {
+            searchBoxId = "#header_ProductSearchBox_SearchBox";
+            query = $("#header_ProductSearchBox_SearchBox").val();
+        }
+        //check if its the smaller Search Product search box that was clicked on or hit enter
+        else if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_hourglass" || searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+            searchBoxId = "#contentMainPlaceHolder_homeSearchbox_SearchBox";
+            query = $("#contentMainPlaceHolder_homeSearchbox_SearchBox").val();
+        }
+
+        //when clicking on a typeahead from either search box, query won't be set because it doesn't enter the above if/else if statement
+        //overrideQuery contains the typeahead that was clicked on
+        if (overrideQuery) {
+            query = overrideQuery;
+        }
+
+        //overrideFilterQuery gets set when selecting a typeahead that isn't a Popular term
+        if (overrideFilterQuery) {
+            filterQuery = overrideFilterQuery;
+        }
+
+        //puts query in header search box
+        window.parent.$("#header_ProductSearchBox_SearchBox").val(query);
+        window.parent.$("#header_ProductSearchBox_SearchBox").focus();
+
+        if (query != "") {
+
+            if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+                $(searchBoxId).val("");
+                window.parent.$("#header_searchBox_searchBox").val(query);
+                window.parent.$('#header_searchBox_searchBox').focus();
+            }
+            else
+                $('#header_searchBox_searchBox').focus();
+
+            $('#contentMainPlaceHolder_homeSearchbox_hdnTypeAheadValue').val("N");
+            $("#contentMainPlaceHolder_homeSearchbox_hdnGetTypeaheadResultsFlag").val("N");
+
+            var link = document.getElementById('callSearch');
+            var queryKey = new Object();
+
+            query = query.replace(/\"/g, "\\\"");
+            if (typeaheadField == "Vndr_Tx" || typeaheadField == "gbi_Level3") {
+                query = "";
+            }
+            queryKey.QueryText = query;
+
+            //Check if the filter query has a value.
+            if (filterQuery) {
+                if (typeaheadField == "Vndr_Tx" || typeaheadField == "gbi_Level3") {
+                    queryKey.Prefilter = [filterQuery]
+                } else {
+                    queryKey.FilterQuery = filterQuery;
+                }
+            }
+            else {
+                queryKey.FacetList = null;
+            }
+
+            //Passing the value typeaheadfield to build sorting in ProductResults
+            //E.g. queryKey.TypeaheadField = "Level3Desc_s"
+            if (typeaheadField && typeaheadField != "Keyword") {
+                queryKey.TypeaheadField = typeaheadField;
+            }
+            else {
+                queryKey.TypeaheadField = "";
+            }
+
+            var string = JSON.stringify(queryKey);
+            link.href = "WhProductSearch/ProductResults.aspx?q=" + encodeURIComponent(JSON.stringify(queryKey));
+            link.click();
+
+            //Select all text after they searched for an item.
+            document.getElementById("header_ProductSearchBox_SearchBox").focus();
+            document.getElementById("header_ProductSearchBox_SearchBox").select();
+        }
+    }
+    //Auto complete functions
+    function StartLevel3() {
+        try {
+
+            var target = event.target || event.srcElement;
+            var searchBoxId = '#' + target.id
+
+            if ($(searchBoxId)[0]) {
+                var oSuggest = $(searchBoxId)[0].autocompleter;
+                oSuggest.findValue();
+                return false;
+            }
+        } catch (ex) {
+
+            //ShowAlertBox("EJD Search", An unexpected error occured, Please call EJD Care Center');            
+        }
+    }
+
+    function KeyDownHandler() {
+        if (event.keyCode == 13) {
+
+            var target = event.target || event.srcElement;
+            var searchBoxId = '#' + target.id
+            var itemSelected = $(".ui-state-focus").length;
+
+            // cancel the default submit 
+            event.returnValue = false;
+            event.cancel = true;
+
+            //Hide the menu list when they hit the Enter Key
+            $(".ui-autocomplete").hide();
+
+            if (itemSelected) {
+                if ($('#contentMainPlaceHolder_homeSearchbox_hdnTypeAheadValue').val() == "Y" && itemSelected > 0) {
+                    $(searchBoxId).trigger("select");
+                }
+                else {
+                    CallSearch();
+                }
+            }
+            else {
+                CallSearch();
+            }
+        }
+        else {
+            $("#contentMainPlaceHolder_homeSearchbox_hdnGetTypeaheadResultsFlag").val("Y");
+        }
+    }
+
+    function KeyUpHandler() {
+    
+    }
+
+    function findValue(li) {
+        if (!!li.extra)
+            var sValue = li.extra[0];
+        // otherwise, let's just display the value in the text box
+        else
+            var sValue = li.selectValue;
+    }
+
+    function selectItem(li) {
+        findValue(li);
+    }
+
+    function IntializeSearchBox(searchBoxId) {
+
+        $(searchBoxId).autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "Controls/ProductSearchTypeahead.ashx",
+                    dataType: "json",
+                    data: {
+                        typeAheadQuery: request.term
+                    },
+                    success: function (data) {
+                        if ($("#contentMainPlaceHolder_homeSearchbox_hdnGetTypeaheadResultsFlag").val() == "Y") {
+
+                            typeAheadFieldName = "";
+
+                            response($.map(data, function (item) {
+                                return {
+                                    displayHeading: 'Popular Search Terms',
+                                    label: item.QueryText,
+                                    searchField: item.SearchField,
+                                    searchQuery: item.FilterQuery,
+                                    highlighttext: item.HighlightText.replace(/<h>/g, "<span class='typeaheadHighlight'>").replace(/<\/h>/g, "</span>"),
+                                }
+                            }));
+                        }
+                    },
+                    error: function (data) {
+                        //ShowAlertBox("EJD Search Error", "An error occurred while processing your request. Please contact EJD Care Center to process request.");
+                    }
+                });
+            },
+            delay: 40,
+            minLength: 3,
+            close: function () { typeAheadFieldName = ""; $('#contentMainPlaceHolder_homeSearchbox_hdnTypeAheadValue').val("N"); },
+            focus: function (event, ui) {
+
+                event.preventDefault();
+
+                var listItemID = event.currentTarget.id;
+
+                if ($('#' + listItemID + ':hover').length == 0) {
+                    $(searchBoxId).val(ui.item.label);
+                }
+
+                $('#contentMainPlaceHolder_homeSearchbox_hdnTypeAheadValue').val("Y");
+            },
+            select: function (event, ui) {
+                typeAheadFieldName = ui.item.searchField;
+                event.preventDefault();
+                var query = ui.item.label;
+                var filterQuery;
+                $(searchBoxId).val(query);
+
+                if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+                    $(searchBoxId).val("");
+                    window.parent.$("#header_ProductSearchBox_SearchBox").val(ui.item.label);
+                    window.parent.$("#header_ProductSearchBox_SearchBox").focus();
+                }
+
+                query = query.replace(/\"/g, "\\\"");
+
+
+                $(searchBoxId).autocomplete("close");
+                $('#contentMainPlaceHolder_homeSearchbox_hdnTypeAheadValue').val("N");
+                $("#contentMainPlaceHolder_homeSearchbox_hdnGetTypeaheadResultsFlag").val("N");
+
+                if (typeAheadFieldName != "Keyword") {
+                    filterQuery = ui.item.searchQuery;
+                }
+
+                CallSearch(query, filterQuery, ui.item.searchField);
+                
+            },
+
+            open: function (event, ui) {
+                if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+                    $(searchBoxId).autocomplete("widget").css("margin-right:", "50px");
+                    $(searchBoxId).autocomplete("widget").css("width", "400px");
+                }
+                else {
+                    // $(searchBoxId).autocomplete("widget").css("")
+                }
+
+            },
+            //add custom html to render the type ahead
+        }).data("ui-autocomplete")._renderItemData = function (ul, item) {
+
+            if (item.searchField == "Vndr_Tx") {
+                item.displayHeading = "Vendors";
+            }
+            else if (item.searchField == "gbi_Level3") {
+                item.displayHeading = "Categories";
+            }
+            else if (item.searchField == "Exp100Query") {
+                item.displayHeading = "100 Character Test";
+            }
+
+            if (typeAheadFieldName != item.searchField && item.displayHeading !== "") {
+
+                typeAheadFieldName = item.searchField;
+
+                return $("<li></li>").data("item.autocomplete", item).append("<div class='typeAheadHeading'>" + item.displayHeading + "</div>")
+                    .append("<a>" + item.highlighttext + "</a>")
+                    .appendTo(ul);
+            }
+            else {
+                return $("<li></li>").data("item.autocomplete", item).append("<a>" + item.highlighttext + "</a>").appendTo(ul);
+            }
+
+
+        };
+
+        if (searchBoxId == "#contentMainPlaceHolder_homeSearchbox_SearchBox") {
+            $(searchBoxId).autocomplete("option", "position", { my: "left bottom", at: "left top", collision: "flip" });
+        }
+    }
+
+    function ShowRelScores(flag) {
+        if (flag == "Y") {
+            $(".relevancyScore").css("display", "block");
+        }
+        else {
+            $(".relevancyScore").css("display", "none");
+        }
+    }
+
+</script>
+<style>
+    .glbSearchBox{
+    width:445px;
+    height:32px;
+    font-size:14px;
+}
+    .typeaheadHighlight{
+        font-weight:bold;
+        color:#0c3a60;
+    }
+
+    .glbSearchBox-hourglass{
+        background-color:#19bae4;
+        padding:6px 10px;
+        cursor:pointer;
+    }
+
+    .typeAheadHeading{
+        color:#ababab;        
+        display:inline-block;
+        width:100%;
+        font-size:14px; 
+        font-weight:400;    
+        padding-top:5px !important;     
+        padding-bottom:5px !important; 
+        font-style:normal;   
+        font-family:Arial;   
+    }
+
+    .typeAheadHeadingText{
+        display:inline-block;
+        width:60px;
+    }
+
+    .typeAheadHeadingLine{
+         display: inline-block;
+         width: 320px; 
+         margin-left:15px;
+         margin-bottom:3px;
+         height: 1px;
+         background-color: #ababab;
+    }
+
+    em{
+        font-weight:bold;
+        font-style:normal;
+        color:#0c3a60;       
+    }
+
+   
+
+</style>
+
+<div id="divSearchControl">
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$homeSearchbox$hdnTypeAheadValue" id="contentMainPlaceHolder_homeSearchbox_hdnTypeAheadValue" />
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$homeSearchbox$hdnGetTypeaheadResultsFlag" id="contentMainPlaceHolder_homeSearchbox_hdnGetTypeaheadResultsFlag" />
+    <input name="ctl00$contentMainPlaceHolder$homeSearchbox$SearchBox" type="text" maxlength="100" id="contentMainPlaceHolder_homeSearchbox_SearchBox" class="glbSearchBox" onkeydown="KeyDownHandler();" onclick="StartLevel3(); this.focus(); this.select();" />
+    <img id="contentMainPlaceHolder_homeSearchbox_hourglass" class="glbSearchBox-hourglass" onclick="CallSearch();" src="Images/header_search_icon.png" />
+    <a href="ProductResults.aspx" class="displayNone" id="callSearch" target="iframeContent"></a>
+</div>
+</div>
+                    <div class="homeclear"></div>
+                    <div class="horizontalLine"></div>
+                    <div class="taskBox">Quick<br />Entry </div>
+                    <a href="AppHost.aspx?p=QuickEntry" class="btnHomeLightBlue" style="text-decoration:none;"><img src="images/quick_entry_icon.png" style="margin-right:8px; margin-bottom:-8px;">Quick Entry</a>
+
+                </div>
+
+            </div>
+
+            <div class="contentRight">
+
+                
+
+                <div id="contentMainPlaceHolder_divContentRightSide" class="contentRightH3">
+                        <div class="homeP2"><a href="AppHost.aspx?p=EventPlanner" target="_parent" class="homenolink">View & Order Product In Promotions</a></div>
+                        <div class="contentRightH2"><a href="AppHost.aspx?p=EventPlanner" target="_parent" class="homenolink homeAnchor">PROMOTIONS</a></div>
+                    <div style="position:relative;">
+                        <a href="AppHost.aspx?p=EventPlanner" target="_parent">
+                            <img src="Images/ep_percent_savings.png" style="padding-top: 21px;" /></a>
+                        
+                    </div>
+                        <div class="homeP2"><a id="divDropshipPromotion" href="http://emeryjensendistribution.com/Dropship%20Specials.xlsx" target="_blank" class="homenolink">Click HERE for Dropship Promotions <img src="Images/ep_arrow.png"  style="vertical-align:middle"/></a></div>
+                        <div class="homeP2"><a href="AppHost.aspx?p=EventPlanner" target="_parent" class="homenolink">Check out our promotions <img src="Images/ep_arrow.png"  style="vertical-align:middle"/></a></div>
+                        <div class="horizontalLine"></div>
+                        <div class="taskBox" style="padding-top:9px;">Search<br />Promotions</div>
+                        <div class="homeEventSearch">
+<link href="../Styles/EventSearchBox.css" rel="stylesheet" />
+
+<style>
+
+</style>
+
+<script type="text/javascript">
+
+    //Intialize searchbox on load
+    $(document).ready(function () {
+        var searchBoxType = $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').val();
+        var searchBoxID = '#contentMainPlaceHolder_EventSearchBox_eventSearchBox';
+
+        if (searchBoxType == "SelectSearchType"){
+            $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').addClass("empty");
+        }            
+        else if (searchBoxType == "VendorName") {
+            AddVendorAutoComplete(searchBoxID);
+            $('#contentMainPlaceHolder_EventSearchBox_hdnSearchBtnEnabled').val("N");
+            $('#contentMainPlaceHolder_EventSearchBox_eventSearchButton').removeClass("eventSearchBox-Button");
+            $('#contentMainPlaceHolder_EventSearchBox_eventSearchButton').addClass("eventSearchBox-Button-Disabled");
+            $(searchBoxID).attr('maxlength', '50');
+        }
+
+
+        if (searchBoxType == "StockNumber") $(searchBoxID).attr('maxlength', '7');
+        else if (searchBoxType == "Bulletin") $(searchBoxID).attr('maxlength', '10');
+        else if (searchBoxType == "DealNumber") $(searchBoxID).attr('maxlength', '5');
+        else if (searchBoxType == "AssortmentNumber") $(searchBoxID).attr('maxlength', '9');
+
+    });
+
+    function SearchBtnClick() {
+
+    }
+
+    function RegexTest(pattern, query) {
+
+        if (pattern.test(query))
+            return true;
+        else
+            return false;
+
+    }
+
+    function ValidateEventSearchBox(searchType, query) {
+        
+        var regex = "";
+        var SKU = /^(\d{5}|\d{7})$/;
+        var BULLETIN = /^(\d{5}|\d{6}|\d{8}|\d{9}|\d{5}(-)\d{3}|\d{6}(-)\d{3})$/; //with a dash "11181004" or 11181-004 or 160701-460
+        var DEAL_NUMBER = /^\d{1,5}$/;
+        var ASST_NUMBER = /^(\d{9})$/;
+
+        if (searchType == "StockNumber") regex = SKU;
+        else if (searchType == "Bulletin") regex = BULLETIN;
+        else if (searchType == "DealNumber") regex = DEAL_NUMBER;
+        else if (searchType == "AssortmentNumber") regex = ASST_NUMBER;
+        else if (searchType == "VendorName") return false;
+        else return true;
+
+        return RegexTest(regex, query);
+    }
+
+    function ValidatePaste() {
+        var searchBoxType = $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').val();
+        if (searchBoxType == "SelectSearchType") return false;
+    }
+
+
+    function CallEventSearch() {
+
+        var searchBtnEnabled = $('#contentMainPlaceHolder_EventSearchBox_hdnSearchBtnEnabled').val();
+        var searchBoxID = '#contentMainPlaceHolder_EventSearchBox_eventSearchBox';
+        var searchBoxType = $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').val();
+        var query = $(searchBoxID).val();
+
+        if (query != "" && searchBoxType != "SelectSearchType") {
+
+            //remove '&' to prevent search from breaking
+            var regex = /[&]/g
+            if (regex.test(query)) {
+                query = query.replace(/[&]/g, "ǂǂ");
+            }
+
+            if (ValidateEventSearchBox(searchBoxType, query)) {
+                //$(searchBoxID).autocomplete("close");
+                $('#contentMainPlaceHolder_EventSearchBox_hdnTypeAheadValue').val("N");
+
+                var link = document.getElementById('callEventSearch');
+                link.href = "WhEventPlanner/EventSearchResults.aspx?q=" + query + "&searchType=" + searchBoxType; //WhEventPlanner/EventSearchResults.aspx?q=
+                link.click();
+            }
+            else {
+                ShowSearchBoxMessage(searchBoxType);
+            }
+        }
+        else {
+            ShowSearchBoxMessage(searchBoxType);
+        }
+    }
+
+    function ShowSearchBoxMessage(searchBoxType) {
+
+        var msg = "";
+        if (searchBoxType == "Bulletin") {
+            msg = "The Bulletin Number must not exceed 9 digits.";
+        }
+        else if (searchBoxType == "StockNumber") {
+            msg = "The SKU Number must be 5 or 7 digits.";
+        }
+        else if (searchBoxType == "DealNumber") {
+            msg = "The Deal Number must not exceed 5 digits.";
+        }
+        else if (searchBoxType == "AssortmentNumber") {
+            msg = "The Assortment Number must be 9 digits.";
+        }
+        else if (searchBoxType == "VendorName") {
+            msg = "Enter a vendor name and then select a vendor from the type ahead list.";
+        }
+        else {
+            msg = "Select a search type from the event search box drop down.";
+        }
+
+        ShowAlertControl("EJD Promotions - Search Box", msg);
+    }
+
+
+    //Auto complete functions
+    function StartEventLookup() {
+        var searchBoxID = '#contentMainPlaceHolder_EventSearchBox_eventSearchBox';
+        var searchBoxType = $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').val();
+
+        if (searchBoxType == "VendorName")
+            $(searchBoxID).autocomplete("search", $(searchBoxID).val());
+    }
+
+
+
+
+    function EventSearchKeypress(evt) {        
+        evt = (evt) ? evt : window.event;
+        var searchBoxType = $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').val();
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+
+        if (searchBoxType == "SelectSearchType") return false;
+
+        //numbers only
+        if (searchBoxType == "StockNumber" || searchBoxType == "DealNumber") {            
+            
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                return false;
+            }
+        }
+        else if (searchBoxType == "Bulletin") {
+            if (charCode > 31 && (charCode < 48 || charCode > 57) && charCode != 45) {
+                return false;
+            }
+        }
+        else return true;
+
+    }
+
+    function EventSearchKeyDownHandler() {
+
+        var searchBoxType = $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').val();
+
+        if (event.keyCode == 13) {
+            // cancel the default submit 
+            event.preventDefault();
+
+            if (searchBoxType != "VendorName")
+                CallEventSearch();
+        }
+        else {
+            if (searchBoxType == "VendorName") {
+                $('#contentMainPlaceHolder_EventSearchBox_hdnTypeAheadValue').val("Y");
+            }
+        }
+    }
+
+    function EventKeyUpHandler() {
+    
+    }
+
+    function AddVendorAutoComplete(searchBoxID) {
+
+        $(searchBoxID).autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "Controls/EventSearchTypeAhead.ashx",
+                    dataType: "json",
+                    data: {
+                        q: request.term
+                    },
+                    success: function (data) {
+
+                        var typeAheadFlag = $('#contentMainPlaceHolder_EventSearchBox_hdnTypeAheadValue').val();
+                        if (typeAheadFlag == "Y") {
+                            response($.map(data, function (item) {
+                                return {
+                                    label: item.VendorName,
+                                    value: item.VendorName
+                                }
+                            }));
+                        }
+                    },
+                    error: function (data) {
+                        //$('input.suggest-user').removeClass('ui-autocomplete-loading');
+                    }
+                });
+            },
+            position: { my: "left bottom", at: "left top", collision: "flip" },
+            minLength: 2,
+            open: function (event, ui) {
+                $(searchBoxID).autocomplete("widget").css("width", "400px");
+                $(searchBoxID).autocomplete("widget").css("margin-right:", "50px");
+            },
+            close: function () { },
+            focus: function (event, ui) {
+                event.preventDefault();
+                var label = ui.item.label;
+                this.value = label; 
+            },
+            select: function (event, ui) {
+                event.preventDefault();
+
+                var query = ui.item.value;
+
+                //remove '&' to prevent search from breaking
+                var regex = /[&]/g
+                if (regex.test(query)) {
+                    query = query.replace(/[&]/g, "ǂǂ");
+                }
+
+                var link = document.getElementById('callEventSearch'); 
+                link.href = "WhEventPlanner/EventSearchResults.aspx?q=" + ui.item.value + "&searchType=VendorName";//WhEventPlanner/EventSearchResults.aspx?q=
+                link.click();
+            }
+        });
+    }
+
+    function RemoveVendorAutoComplete(searchBoxID) {
+        if ($(searchBoxID).data('autocomplete'))
+            $(searchBoxID).autocomplete("destroy");
+    }
+
+    function RemoveSelectSearchType() {
+        $("#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents option[value='SelectSearchType']").remove();
+       
+    }
+    
+    function ChangeSearchType() {
+        var searchBoxID = '#contentMainPlaceHolder_EventSearchBox_eventSearchBox';
+
+        $(searchBoxID).val("");
+        var searchBoxType = $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').val();
+       
+        if (searchBoxType == "StockNumber") $(searchBoxID).attr('maxlength', '7');
+        else if (searchBoxType == "Bulletin") $(searchBoxID).attr('maxlength', '10');
+        else if (searchBoxType == "DealNumber") $(searchBoxID).attr('maxlength', '5');
+        else if (searchBoxType == "AssortmentNumber") $(searchBoxID).attr('maxlength', '9');
+
+        if (searchBoxType == "SelectSearchType")
+            $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').addClass("empty");
+        else
+            $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').removeClass("empty");
+
+        if (searchBoxType == "VendorName") {
+            AddVendorAutoComplete(searchBoxID);
+            $('#contentMainPlaceHolder_EventSearchBox_hdnSearchBtnEnabled').val("N");
+            $('#contentMainPlaceHolder_EventSearchBox_eventSearchButton').removeClass("eventSearchBox-Button");
+            $('#contentMainPlaceHolder_EventSearchBox_eventSearchButton').addClass("eventSearchBox-Button-Disabled");
+            $(searchBoxID).attr('maxlength', '50');
+        }
+        else {           
+            RemoveVendorAutoComplete(searchBoxID);
+            $('#contentMainPlaceHolder_EventSearchBox_hdnSearchBtnEnabled').val("Y");
+            $('#contentMainPlaceHolder_EventSearchBox_eventSearchButton').removeClass("eventSearchBox-Button-Disabled");
+            $('#contentMainPlaceHolder_EventSearchBox_eventSearchButton').addClass("eventSearchBox-Button");
+        }
+    }
+
+    function RemoveVendorText() {
+        var searchBoxType = $('#contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents').val();
+
+        if (searchBoxType == "VendorName") {
+            var searchBoxID = '#contentMainPlaceHolder_EventSearchBox_eventSearchBox';
+            $(searchBoxID).val("");
+        }
+    }
+
+
+</script>
+
+<input type="hidden" name="ctl00$contentMainPlaceHolder$EventSearchBox$hdnTypeAheadValue" id="contentMainPlaceHolder_EventSearchBox_hdnTypeAheadValue" />
+<input type="hidden" name="ctl00$contentMainPlaceHolder$EventSearchBox$hdnSearchBtnEnabled" id="contentMainPlaceHolder_EventSearchBox_hdnSearchBtnEnabled" value="Y" />
+
+<div id="divEventSearchBoxWrapper">
+    <select name="ctl00$contentMainPlaceHolder$EventSearchBox$ddlSearchByEvents" id="contentMainPlaceHolder_EventSearchBox_ddlSearchByEvents" class="eventSearchBox-Ddl" onchange="ChangeSearchType();" style="width:230px;">
+	<option value="SelectSearchType">Select Search Type</option>
+	<option value="StockNumber">SKU</option>
+	<option value="AssortmentNumber">Assortment Number</option>
+	<option value="VendorName">Vendor</option>
+	<option value="PacketNumber">Packet Number</option>
+
+</select>
+    <input name="ctl00$contentMainPlaceHolder$EventSearchBox$eventSearchBox" type="text" id="contentMainPlaceHolder_EventSearchBox_eventSearchBox" class="eventSearchBox" onblur="RemoveVendorText();" onpaste="return ValidatePaste();" onkeypress="return EventSearchKeypress(event);" onkeydown="EventSearchKeyDownHandler();" onclick="StartEventLookup();" style="width:180px;" />
+    <img id="contentMainPlaceHolder_EventSearchBox_eventSearchButton" class="eventSearchBox-Button" onclick="CallEventSearch();" src="Images/header_search_icon.png" />
+    <a id="callEventSearch" href="#" style="display:none" target="iframeContent"></a>
+</div>
+
+</div>
+                        <div class="homeclear"></div>
+                        <div class="horizontalLine"></div>
+                        <div class="taskBox">Quick<br />Entry</div>
+                        <a href="AppHost.aspx?p=EventQuickEntry" class="btnHomeDarkBlue" style="text-decoration:none"><img src="images/quick_entry_icon.png" style="margin-right:8px; margin-bottom:-8px;">Promotions Quick Entry</a>
+                </div>
+
+                
+    
+<script>
+    function ShowAlertControl(title, msg) {
+        $('#contentMainPlaceHolder_AlertPopup_lblPopupTitle').text(title);
+        $('#contentMainPlaceHolder_AlertPopup_lblMsg').text(unescape(msg));                
+        OpenPopup('popupAlertControl');
+    }
+</script>
+
+
+<div id="popupAlertControl" class="modalWindow" style="width:600px;">
+        <div  class="modalHeader">
+            <span id="contentMainPlaceHolder_AlertPopup_lblPopupTitle" class="modalTitle" style="display:inline-block;width:500px;"></span>                      
+            <input type="button" value="X" onclick="Closepopup('popupAlertControl');" class="modalXBtn" />
+        </div>
+        <div id="modalContent" class="modalContainer">                            
+                <div style="padding:40px;"><span id="contentMainPlaceHolder_AlertPopup_lblMsg" style="color:#333;"></span></div>
+         </div>
+        <div class="modalFooter">
+            <div class="clearboth20"></div>
+            <input type="button" value="OK" onclick="Closepopup('popupAlertControl');" class="btnBlue" />
+            <br />
+            <div class="clearboth20"></div>
+        </div>
+</div>
+
+            </div>
+
+        </div>
+
+        <div class="clearboth20"></div>        
+    </div>
+
+    <div id="divframeContent" style="background-color:#ffffff; padding-bottom:25px;">
+
+        <div id="divProcessing" style="font-family:Arial; font-size:32px;">           
+            <img id="imgWait" alt="Loading" style="padding-top:10px; padding-right:10px;" width="32" height="32" src="Images/loading_gif.GIF" />LOADING...
+        </div>
+
+        <iframe id="iframeAppHost" name="iframeContent" onload="resizeIframe('false');" scrolling="no">
+        </iframe>  
+
+    </div>
+
+    <a id="back-to-top" href="#" class="btn btn-light btn-lg back-to-top" role="button">
+        <i class="fas fa-arrow-up"></i>
+        <span>Top</span>
+    </a>
+
+       
+
+         <div id="popupEventQuickView" style="height: 550px; width:850px; overflow: hidden" class="PopupOuter">
+            <div class="PopupTitleBox">
+                <div class="PopupTitle">Promotions Quick View</div>
+                <input id="btnCloseEventQuickview" type="button" value="X" onclick="CloseEventQuickview();" class="modalXBtn" />
+            </div>
+            <div style="height: 388px; width: 834px">                
+                <iframe id="iframeEventQuickView"  name="iframeEventQuickView" style="height: 488px; width:850px; overflow: hidden; border: none" frameborder="0"></iframe>
+            </div>
+        </div>
+
+
+
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$dodEventID" id="contentMainPlaceHolder_dodEventID" />
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$dodEventLine" id="contentMainPlaceHolder_dodEventLine" />
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$dodAssortmentFL" id="contentMainPlaceHolder_dodAssortmentFL" />
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$dodHost" id="contentMainPlaceHolder_dodHost" />
+
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$hdnRedirectURL" id="contentMainPlaceHolder_hdnRedirectURL" value="WhHomePage" />
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$hdnIsHomePage" id="contentMainPlaceHolder_hdnIsHomePage" value="N" />
+    <input type="hidden" name="ctl00$contentMainPlaceHolder$hdnKeepPrevIframeHeight" id="contentMainPlaceHolder_hdnKeepPrevIframeHeight" />
+    <input name="ctl00$contentMainPlaceHolder$hdnimageURL" type="hidden" id="contentMainPlaceHolder_hdnimageURL" value="Images/alert_maintenance_image_1.png?t=639228749253432063" /> 
+    <input name="ctl00$contentMainPlaceHolder$hdnUserName" type="hidden" id="contentMainPlaceHolder_hdnUserName" />
+    
+  
+      
+
+            
+
+<script>
+
+    var isBMStore = 'false';
+
+    $(document).ready(function () {
+
+    });    
+
+    function ValidateControls() {
+        if ($('#footer_hdnCloseContactUs').val() === "true")
+        {
+            CloseContactUs();
+        }
+        else
+        {
+            var valid = true;
+            var errMsg = "";
+
+            var question = $('#footer_tbxContactUsQuestion').val();
+            if (question.trim() == "") {
+                errMsg = "Please enter a Question";
+                valid = false;
+            }
+            else {
+                if (question.length > 500) {
+                    valid = false;
+                    errMsg = "Please enter a question that is less than 255 characters."
+                }
+            }
+
+            var firstName = $('#footer_tbxFirstName').val();
+            if (firstName.trim() == "") {
+                errMsg = "Please enter a First Name";
+                valid = false;
+            }
+            else {
+                for (var i = 0; i < (firstName.length) ; i++) {
+                    var chr = firstName.charAt(i);
+                    if (!((chr >= String.fromCharCode(65) && chr <= String.fromCharCode(90)) ||
+                          (chr >= String.fromCharCode(97) && chr <= String.fromCharCode(122)) ||
+                          (chr >= String.fromCharCode(48) && chr <= String.fromCharCode(57)))) {
+                        errMsg = "First Name: Please enter valid character";
+                        valid = false;
+                    }
+
+                }
+            }
+
+            if (valid == true) {
+                var lastName = $('#footer_tbxLastName').val();
+                if (lastName.trim() == "") {
+                    errMsg = "Please enter a Last Name";
+                    valid = false;
+                }
+                else {
+                    for (var i = 0; i < (lastName.length) ; i++) {
+                        var chr = lastName.charAt(i);
+                        if (!((chr >= String.fromCharCode(65) && chr <= String.fromCharCode(90)) ||
+                              (chr >= String.fromCharCode(97) && chr <= String.fromCharCode(122)) ||
+                              (chr >= String.fromCharCode(48) && chr <= String.fromCharCode(57)))) {
+                            errMsg = "Last Name: Please enter valid character";
+                            valid = false;
+                        }
+                    }
+                }
+            }
+
+            if (valid == true) {
+                var email = $('#footer_tbxEmail').val();
+                if (email.trim() == "") {
+                    errMsg = "Please enter Email";
+                    valid = false;
+                }
+                else {
+                    if (email != "") {
+                        var re = new RegExp(/^(("[\w-\s]+")|([\w-]+(?:\.[\w-]+)*)|("[\w-\s]+")([\w-]+(?:\.[\w-]+)*))(@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$)|(@\[?((25[0-5]\.|2[0-4][0-9]\.|1[0-9]{2}\.|[0-9]{1,2}\.))((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})\.){2}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})\]?$)/i);
+                        if (re.test(email) == false) {
+                            errMsg = errMsg + "Email address must be a valid email address in the format example@example.com";
+                            valid = false;
+                        }
+                    }
+                }
+            }
+
+            if (valid == true) {
+                var phone = $('#footer_tbxPhoneNumber').val();
+                if (phone.trim() == "") {
+                    errMsg = "Please enter a Phone Number";
+                    valid = false;
+                }
+            }
+
+            if (valid == false) {
+                ShowAlertContactUs(errMsg);
+                return false;
+            }
+
+            $('#footer_btnSumbitTrigger').click();
+        }
+    }
+
+    function ShowSuccessContactUs() {
+        $('#footer_hdnCloseContactUs').val('true');
+
+        //If the user is logged into a Ben Moore store show a different message
+        if (isBMStore == "true") {
+            $('#footer_lblPopupTitle').text("Contact Us");
+            $('#footer_lblMsg').text("Your question has successfully submitted. The Care Center will respond to you as soon as possible. Your patience is appreciated.");
+        }
+        else {
+            $('#footer_lblPopupTitle').text("EJD Contact Us");
+            $('#footer_lblMsg').text("Your question has successfully submitted. The Emery Jensen Distribution Care Center will respond to you as soon as possible. Your patience is appreciated.");
+        }
+
+        OpenPopup("popupAlertContactUs");
+    }
+
+    function ShowAlertContactUs(errMsg) {
+        if (isBMStore == "true") {
+            $('#footer_lblPopupTitle').text("Contact Us Error");
+        }
+        else {
+            $('#footer_lblPopupTitle').text("EJD Contact Us Error");
+        }
+        $('#footer_lblMsg').text(errMsg);
+        OpenPopup("popupAlertContactUs");
+    }
+
+    function CloseContactUs() {
+        Closepopup('popupAlertContactUs');
+
+        if ($('#footer_hdnCloseContactUs').val() === "true") {
+            $('#footer_tbxContactUsQuestion').val("");
+            $('#footer_hdnCloseContactUs').val("false");
+            Closepopup('contactUsPopup');
+        }               
+    }
+
+    function ContactUsKeyDownHandler() {
+        if (event.keyCode == 13) {
+            event.returnValue = false;
+            event.cancel = true;
+        }
+    }
+
+function MaxTextBoxLength(text) 
+{
+    var maxlength = 500; 
+    var object = document.getElementById(text.id)  
+    if (object.value.length > maxlength) 
+    {
+        object.focus(); 
+        object.value = text.value.substring(0, maxlength); 
+        object.scrollTop = object.scrollHeight; 
+        return false;
+    }
+    return true;
+}
+
+//The modal header needs to change if the user is logged in as a Ben Moore customer.
+function BMEmail() {
+    $('#footer_modalSubHeader').text('If this is pertaining to a time critical issue, please contact the Emery Jensen Care Center at 1(866) 681-1836 select option #6');
+}
+
+</script>
+
+<style>
+    .required { 
+    color: #ff0000; 
+    font-family: Arial;
+}
+
+    .alignFooterMiddle {
+        padding-left: 0px;
+        text-align: center;
+        width: 50%;
+        margin: auto;
+        float: none !important;
+    }
+    
+</style>
+
+<div id="footer_footerTop" class="glbfooter-top">
+    <div style="padding-top: 15px;">
+        <span id="footer_CareCenterLbl" style="font-weight: bold;">Contact Emery Jensen Customer Service at </span>: 
+            
+        <span id="footer_OakBrookInfo">
+            <span style="padding-top: 12px;">Phone: 1(866) 681-1836</span>
+            <div style="padding-top: 12px;">
+                <a href="##" id="footer_contactUsID" onclick="OpenPopup(&#39;contactUsPopup&#39;); " class="btnLightBlue" style="font-size: 14px; padding: 5px; margin-left: 10px;">
+                    <img src="Images/footer_email_icon.png" height="11" style="margin-right: 5px;">Contact Us</a>
+            </div>
+        </span>
+        <div id="passwordResetSelfService" style="padding-top: 8px;">
+            <p style="color: white; font-family: arial, verdana, sans-serif; font-size: 12px;">
+                If you have not yet registered for Self-Service Password Reset.
+                <a style="color: white; font-family: arial, verdana, sans-serif; font-size: 12px; font-weight: bold; text-decoration: underline;" href="AppHost.aspx?p=PasswordRegistration" target="_self">Please click here to create a security question-and-answer combination that will allow you to reset or recover your password.
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+            <div class="glbfooter-bottom">
+                  <div class="clearboth20"></div>
+                <div class="width990" style="width:680px;">
+                <div id="glbfootR1">
+                    <div id="footer_footerIMG" style="padding-left:20px;"><a href="AppHost.aspx?p=Home" ><image src="Images/footer_emery_jensen_logo.png"/></a></div>
+                    <div id="footer_verticalLine1" class="verticalLine" style="margin-left:20px;">&nbsp;</div>
+                    <div id="footer_copyRightLbl" style="padding-left:20px;"><p style="font-size:10px; color:#333; width:460px; text-align:center;">© 2016 Emery Jensen Distribution. Emery Jensen Distribution Company and logo are registered trademarks of Emery Jensen Distribution. All rights reserved.</p></div>
+                </div>              
+    </div>
+</div>
+
+<div id="contactUsPopup" class="modalWindow">
+    <div class="modalHeader">
+        <div class="modalTitle">Contact Us</div>
+        <input id="btnContactUsCloseX" type="button" value="X" onclick="Closepopup('contactUsPopup');" class="modalXBtn" />
+    </div>
+    <div class="modalContainer">
+        <div class="clearboth20"></div>
+        <div style="margin:0px auto; width:800px;">
+
+            <p id="footer_modalSubHeader">If this is pertaining to a time critical issue, please contact the Emery Jensen Care Center at 1(866) 681-1836</p>
+            <div class="clearboth20"></div>
+            <div id="footer_updContactUs">
+	               
+                <label style="font-size:16px; font-weight:bold;">Question (max 500 characters):</label><span class="required">*</span>
+              <div style="padding-top:10px;">
+                <textarea name="ctl00$footer$tbxContactUsQuestion" rows="2" cols="20" id="footer_tbxContactUsQuestion" onkeydown="ContactUsKeyDownHandler();" onkeyup="return MaxTextBoxLength(this);" onchange="return MaxTextBoxLength(this);" style="font-family:Arial;height:100px;width:794px;">
+</textarea>
+              </div>
+                <div class="clearboth20"></div>
+                <span id="footer_lblFirstName" style="font-weight:bold;">First Name:</span><span class="required">*</span>        
+                <input name="ctl00$footer$tbxFirstName" type="text" value="Chris" maxlength="30" id="footer_tbxFirstName" onkeydown="ContactUsKeyDownHandler();" style="width:200px;" />
+                <span id="footer_lblLastName" style="font-weight:bold;margin-left:215px;">Last Name:</span><span class="required">*</span>
+                <input name="ctl00$footer$tbxLastName" type="text" value="Jericho" maxlength="30" id="footer_tbxLastName" onkeydown="ContactUsKeyDownHandler();" style="width:200px;" />
+                <div class="clearboth20"></div>
+                <span id="footer_lblPhoneNumber" style="font-weight:bold;">Phone:</span><span class="required">*</span>
+                <input name="ctl00$footer$tbxPhoneNumber" type="text" maxlength="14" id="footer_tbxPhoneNumber" onkeydown="FilterDefaultMaskBox(footer_tbxPhoneNumber,event);" onkeyup="ApplyMask(footer_tbxPhoneNumber,&#39;0,4,5,9&#39;,&#39;(,), ,-&#39;);" style="width:200px;margin-left:29px;" />                
+                <span id="footer_lblEmail" style="font-weight:bold;margin-left:215px;">Email:</span><span class="required">*</span>
+                <input name="ctl00$footer$tbxEmail" type="text" value="sales@amberwworldwide.com" maxlength="50" id="footer_tbxEmail" onkeydown="ContactUsKeyDownHandler();" style="width:200px;float:right;" />
+                
+</div>
+            <div class="clearboth20"></div>
+        </div>
+    </div>
+    <div class="modalFooter">
+        <div class="clearboth20"></div>
+        
+        <input id="btnContactUsCancel" type="button" value="Cancel" onclick="Closepopup('contactUsPopup');" class="btnGray" />
+        <input id="btnContactUsSub" type="button" value="Submit" onclick="ValidateControls();" class="btnBlue" />
+        <input type="submit" name="ctl00$footer$btnSumbitTrigger" value="" id="footer_btnSumbitTrigger" class="displayNone" />
+
+        <div class="clearboth20"></div>
+    </div>
+</div>
+
+
+        
+    <div id="popupAlertContactUs"  class="modalWindow" style="width:600px;">
+        <div  class="modalHeader">
+            <span id="footer_lblPopupTitle" class="modalTitle" style="display:inline-block;width:500px;"></span>                      
+            <input type="button" value="X" onclick="CloseContactUs();" class="modalXBtn" />
+        </div>
+                <div id="modalContent" class="modalContainer">    
+                           <div style="padding-top:20px; padding-left:10px; width:100%; ">
+                                <span id="footer_lblMsg" style="color:#000333;"></span>                  
+                               </div>
+                         </div>       
+        <div class="modalFooter">
+            <div class="clearboth20"></div>
+            <input type="button" value="OK" onclick="CloseContactUs();" class="btnBlue" />
+            <div class="clearboth20"></div>
+        </div>
+    </div>
+
+
+
+
+<input type="hidden" name="ctl00$footer$hdnCloseContactUs" id="footer_hdnCloseContactUs" />
+<input type="hidden" name="ctl00$footer$hdnEmailContactUs" id="footer_hdnEmailContactUs" />
+
+
+            
+
+<!-- Debug -->
+   
+
+
+<style>
+    /*.RadGrid_Default .rgHoveredRow .rgMasterTable .rgSelectedCell, .RadGrid_Default .rgSelectedRow {
+            background-color: #99CCFF!important;
+            background-image: none;
+        }*/
+
+    /*.rgHoveredRow{
+      background-color:black;
+  }
+
+  .rgRow:hover{
+      background-color:#efefef;
+  }
+
+    .rgAltRow:hover {
+        background-color: #efefef;
+    }
+
+    .rgRow rgAltRow rgHoveredRow{
+        background-color: #efefef;
+    }*/
+
+    .rgHoveredRow {
+        background-color: #efefef;
+        cursor: pointer;
+    }
+    /*.rgSelectedRow selectedrow{
+    background-color:#99CCFF !important; 
+}
+    .rgDataDiv
+ {
+  background-color: white !important;
+ }*/
+
+    .rgRow{
+        cursor: pointer;
+    }
+
+    .rgHeaderWrapper {
+        background-color: #6C6C6C;
+    }
+
+    .selectedRow {
+        /*background-color:#99CCFF !important;*/
+    }
+
+
+    .gridHourGlass {
+        background-color: #0c3a60;
+        padding: 5px;
+        float: left;
+        cursor: pointer;
+    }
+
+    .searchGridTbx {
+        width: 211px;
+        height: 21px;
+        float: left;
+        margin-left: 5px;
+    }
+
+    .searchGridDdl {
+        width: 211px;
+        height: 27px;
+        float: left;
+    }
+
+
+    /*.rgRow rgSelectedRow{
+         background-color:#99CCFF !important; 
+    }*/
+
+    .btnClearSearch {
+        text-align: center;
+        color: #fff;
+        background-color: #0c3a60;
+        border: 1px solid #0c3a60;
+        border-bottom: 2px solid #09263f;
+        padding: 10px;
+        padding-left: 20px;
+        padding-right: 20px;
+        font-weight: bold;
+        float: right;
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+        .btnClearSearch:hover {
+            background-color: #125082;
+        }
+
+           #divLoading3 {
+    display:none;
+    position: absolute;
+    z-index: 99999;
+    float:left;    
+    width:990px;
+    height:300px;
+    margin-left:40%;
+    margin-top:5%;
+}
+
+      #divLoading2{
+       font-family:Arial; 
+      font-weight:bold;
+       font-size:32px; 
+       position: absolute; 
+       text-align:center; 
+       height: 100%;
+        width: 100%;
+        z-index: 99999;
+        background: rgba(0, 0, 0, .4);
+   }
+     
+</style>
+
+
+    
+    <script type="text/javascript">
+        function pageLoad() {
+            let activeStore = $('#awhStoreSelPopup_hdnActiveStore').val();
+
+            if (activeStore != null && activeStore != "") {
+
+                let strTrimActiveStore = $('#awhStoreSelPopup_hdnActiveStore').val();
+
+                if (strTrimActiveStore.length >= 20) {
+                    document.getElementById('header_lblActiveStore').innerHTML = strTrimActiveStore.substring(0, 17) + "...";
+                }
+                else {
+                    document.getElementById('header_lblActiveStore').innerHTML = strTrimActiveStore;
+                }
+            }
+
+            //store info
+            let storeNumber = "";
+            let storePriceGroup = "";
+            let storeRSC = "";
+            let storeCustomerGroup = "";
+            let storeCustomerReference = "";
+            let storeRetailLevelCode = "";
+            let storeCustomerCompany = "";
+            let storeSalesRegion = ""
+
+        $('#awhStoreSelPopup_tbxSearchGrid').focus();
+
+
+    }
+
+    function SortColumn(ColumnName) {
+        let masterTable = $find("ctl00_awhStoreSelPopup_telGridStoreSelection").get_masterTableView();
+        masterTable.sort(ColumnName);
+    }
+
+    function GetSelectedItemIndex() {
+
+        Closepopup('storeSelectPopup');
+        OpenLoader();
+
+        let warningPopupCheckVal = "false";
+
+        if (warningPopupCheckVal == null){
+            warningPopupCheckVal = "false";
+        }
+
+        let masterTable = $find("ctl00_awhStoreSelPopup_telGridStoreSelection").get_masterTableView();
+        let selectedItemIndex = masterTable.get_selectedItems()[0]._itemIndex;
+        let selectedItemStoreNumber = masterTable.getCellByColumnUniqueName(masterTable.get_dataItems()[selectedItemIndex], "StoreNo").innerHTML;
+        
+        $('#awhStoreSelPopup_hdnSelectedIndex').val(selectedItemStoreNumber);
+
+        
+        let sessionActiveStore = "";
+
+
+        if (sessionActiveStore != "" && sessionActiveStore != null) {
+
+            if (selectedItemStoreNumber != sessionActiveStore){
+            
+                if (warningPopupCheckVal == "false" || warningPopupCheckVal == "") {
+                    OpenPopup('warningStoreSelectPopup');                                     
+                }
+                else {
+                    $('#awhStoreSelPopup_btnSelectStore').click();  
+                }
+            }
+            else {
+                CloseFader();
+            }
+        }
+        else {
+            $('#awhStoreSelPopup_btnSelectStore').click();
+        }
+
+        CloseItemDetail();
+    }
+
+    function QuickStoreSearch(query) {
+
+        let matchFound = false;
+        let pattern = /^\d{5}$/;
+
+        if (pattern.test(query)) {
+
+            let masterTable = $find("ctl00_awhStoreSelPopup_telGridStoreSelection").get_masterTableView();
+            let count = masterTable.get_dataItems().length;
+
+            for (let i = 0; i < count; i++) {
+
+                let storeNumber = masterTable.getCellByColumnUniqueName(masterTable.get_dataItems()[i], "StoreNo").innerHTML;
+
+                if (storeNumber == query) {
+                    $('#awhStoreSelPopup_hdnSelectedIndex').val(i);
+                    matchFound = true;
+                    break;
+                }
+            }
+        }
+
+        return matchFound;
+    }
+
+    function SearchTelGrid(e, hourglassClick) {
+        let query = $('#awhStoreSelPopup_tbxSearchGrid').val();
+
+        if ((e.keyCode == 13 || hourglassClick == true) && query != "") {
+
+            e.preventDefault();
+
+            let selectedColumn = $('#awhStoreSelPopup_ddlSearchColumn').val();
+            $('#awhStoreSelPopup_btnSearchGrid').click();
+        }
+    }
+
+    function CheckActiveStore() {
+
+        let sessionActiveStore = "";
+             
+        if (sessionActiveStore == "" || sessionActiveStore == null) {
+            $('#awhStoreSelPopup_triggerSelectStoreClose').click();                
+            Closepopup('storeSelectPopup');
+            OpenLoader();
+        }
+        else {
+            Closepopup('storeSelectPopup');                
+        }
+                                           
+    }
+
+    function OpenLoader() {
+        $('body').append('<div id="fade"></div>');
+        $('#fade').css({ 'filter': 'alpha(opacity=40)' }).fadeIn();
+        // $('#divLoading3').show();
+    }
+
+    function CloseFader() {
+        document.getElementById("fade").style.display = "none";
+        $('#divLoading3').hide();
+    }
+
+
+    function ClearSearchGrid() {
+        $('#awhStoreSelPopup_tbxSearchGrid').val("");
+        $('#awhStoreSelPopup_btnClearSearchTrig').click();
+    }
+
+    function EndStoreSession() {
+       $('#awhStoreSelPopup_btnEndStoreSession').click();
+    }
+
+    function SetOpenWarningPopup() {
+        $('#chkWarningPopup').prop("checked", true);
+        $('#awhStoreSelPopup_hdnCheckedWarningPopup').val("false");
+    }
+
+    function redirectHome() {
+        document.getElementById('returnHome').click();
+    }
+
+    function CloseItemDetail() {
+        try {
+            if (localStorage !== undefined && localStorage.getItem("WhItemDetailLoaded") !== null) {
+                //open the item detail again and close it.if any errors suppress it, dont want signout to be stopped.
+                let popWnd = window.open("", "WhItemDetailLoaded", 'toolbar=no,status=no,menubar=no,scrollbars=no,resizable=no,left=2000, top=2000, width=0, height=0, visible=none');
+                popWnd.close();
+            }
+        }
+        catch (ex) { }
+    }
+
+    </script>
+
+
+
+  <div id="divLoading3" style="font-family:Arial; font-weight:bold; font-size:32px;">           
+       <img id="imgWait3" alt="Loading" style="padding-top:10px; padding-right:10px;" width="32" height="32" src="Images/loading_gif.GIF"/>Loading...
+  </div>
+
+
+<div id="storeSelectPopup" class="modalWindow">
+
+    <div class="modalHeader">
+        <div class="modalTitle">Active Store Selection</div>
+        <input id="btnModCloseX" type="button" value="X" class="modalXBtn" onclick="CheckActiveStore();" />
+    </div>
+
+    <div class="modalContainer">
+        <div class="clearboth20"></div>
+
+        <div id="grdcontainer">
+
+            <div class="searchHeader">
+                <div id="searchGridBox" style="margin-left: 20px; margin-top: 15px;">
+                    <select name="ctl00$awhStoreSelPopup$ddlSearchColumn" id="awhStoreSelPopup_ddlSearchColumn" class="searchGridDdl">
+	<option value="StoreName">Store Name</option>
+	<option value="StoreNo">Store Number</option>
+	<option value="StoreAddress">Address</option>
+	<option value="StoreCity">City</option>
+	<option value="StoreState">State Code</option>
+
+</select>
+                    <input name="ctl00$awhStoreSelPopup$tbxSearchGrid" type="text" id="awhStoreSelPopup_tbxSearchGrid" class="searchGridTbx" onkeydown="SearchTelGrid(event, false);" />
+                    <img src="../Images/header_search_icon.png" class="gridHourGlass" onclick="SearchTelGrid(event, true);" width="17" />
+                    <input id="btnClearSearch" type="button" class="btnClearSearch" value="Clear Search" onclick="ClearSearchGrid();" />
+                </div>               
+            </div>
+
+
+
+            <div id="awhStoreSelPopup_telAjaxLoadingPanel" style="display:none;position:absolute;  top: 0; left: 0; height: 100%; width: 100%;">
+	     
+               <div id="divLoading2">    
+                   <div style="margin-top:230px;">
+                        <img id="imgWait2" alt="Loading" style="padding-top:10px; padding-right:10px;" width="32" height="32" src="Images/loading_gif.GIF" /> Loading...
+                   </div>       
+               </div>           
+            
+</div>
+
+            <div class="RadAjaxPanel" id="ctl00_awhStoreSelPopup_ctl00_awhStoreSelPopup_telAjaxPanel1Panel">
+	<div id="ctl00_awhStoreSelPopup_telAjaxPanel1">
+		<!-- 2014.2.724.45 -->   
+                
+                <div id="ctl00_awhStoreSelPopup_telGridStoreSelection" class="RadGrid RadGrid_Default borders">
+
+		<div class="rgHeaderWrapper"><div id="ctl00_awhStoreSelPopup_telGridStoreSelection_GridHeader" class="rgHeaderDiv" style="overflow:hidden;">
+
+		<table class="rgMasterTable telGrid rgClipCells" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00_Header" style="width:100%;table-layout:fixed;overflow:hidden;empty-cells:show;">
+			<colgroup>
+		<col style="width:80px" />
+		<col style="width:280px" />
+		<col style="width:190px" />
+		<col style="width:140px" />
+		<col  />
+		<col  />
+	</colgroup>
+<thead>
+				<tr>
+					<th scope="col" class="rgHeader" style="color:White;background-color:#6C6C6C;font-weight:bold;"><a onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreNo&#39;); return false;" title="Click here to sort" href="javascript:__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl04&#39;,&#39;&#39;)" style="color:White;">Store</a><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl05" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreNo&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl05&#39;,&#39;&#39;)" title="Sorted asc" class="rgSortAsc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreNo__SortAsc" style="display:none;" /><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl06" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreNo&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl06&#39;,&#39;&#39;)" title="Sorted desc" class="rgSortDesc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreNo__SortDesc" style="display:none;" /></th><th scope="col" class="rgHeader" style="color:White;background-color:#6C6C6C;font-weight:bold;"><a onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreName&#39;); return false;" title="Click here to sort" href="javascript:__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl07&#39;,&#39;&#39;)" style="color:White;">Store Name</a><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl08" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreName&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl08&#39;,&#39;&#39;)" title="Sorted asc" class="rgSortAsc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreName__SortAsc" style="display:none;" /><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl09" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreName&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl09&#39;,&#39;&#39;)" title="Sorted desc" class="rgSortDesc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreName__SortDesc" style="display:none;" /></th><th scope="col" class="rgHeader" style="color:White;background-color:#6C6C6C;font-weight:bold;"><a onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreAddress&#39;); return false;" title="Click here to sort" href="javascript:__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl10&#39;,&#39;&#39;)" style="color:White;">Address</a><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl11" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreAddress&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl11&#39;,&#39;&#39;)" title="Sorted asc" class="rgSortAsc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreAddress__SortAsc" style="display:none;" /><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl12" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreAddress&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl12&#39;,&#39;&#39;)" title="Sorted desc" class="rgSortDesc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreAddress__SortDesc" style="display:none;" /></th><th scope="col" class="rgHeader" style="color:White;background-color:#6C6C6C;font-weight:bold;"><a onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreCity&#39;); return false;" title="Click here to sort" href="javascript:__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl13&#39;,&#39;&#39;)" style="color:White;">City</a><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl14" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreCity&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl14&#39;,&#39;&#39;)" title="Sorted asc" class="rgSortAsc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreCity__SortAsc" style="display:none;" /><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl15" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreCity&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl15&#39;,&#39;&#39;)" title="Sorted desc" class="rgSortDesc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreCity__SortDesc" style="display:none;" /></th><th scope="col" class="rgHeader" style="color:White;background-color:#6C6C6C;font-weight:bold;"><a onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreState&#39;); return false;" title="Click here to sort" href="javascript:__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl16&#39;,&#39;&#39;)" style="color:White;">State</a><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl17" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreState&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl17&#39;,&#39;&#39;)" title="Sorted asc" class="rgSortAsc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreState__SortAsc" style="display:none;" /><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl18" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreState&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl18&#39;,&#39;&#39;)" title="Sorted desc" class="rgSortDesc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreState__SortDesc" style="display:none;" /></th><th scope="col" class="rgHeader" style="color:White;background-color:#6C6C6C;font-weight:bold;"><a onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreZipCode&#39;); return false;" title="Click here to sort" href="javascript:__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl19&#39;,&#39;&#39;)" style="color:White;">Zip Code</a><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl20" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreZipCode&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl20&#39;,&#39;&#39;)" title="Sorted asc" class="rgSortAsc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreZipCode__SortAsc" style="display:none;" /><input type="button" name="ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl21" value=" " onclick="Telerik.Web.UI.Grid.Sort($find(&#39;ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00&#39;), &#39;StoreZipCode&#39;); return false;__doPostBack(&#39;ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00$ctl02$ctl01$ctl21&#39;,&#39;&#39;)" title="Sorted desc" class="rgSortDesc" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__StoreZipCode__SortDesc" style="display:none;" /></th>
+				</tr>
+			</thead><tbody style="display:none;"><tr><td colspan="6"></td></tr></tbody>
+		</table>
+ </div></div>
+		<div class="rgDataWrap" style="position: relative;">
+			<div id="ctl00_awhStoreSelPopup_telGridStoreSelection_GridData" class="rgDataDiv" style="overflow-x:auto;overflow-y:scroll;width:100%;height:300px;">
+
+		<table class="rgMasterTable telGrid rgClipCells" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00" style="width:100%;table-layout:fixed;overflow:hidden;empty-cells:show;">
+			<colgroup>
+		<col style="width:80px" />
+		<col style="width:280px" />
+		<col style="width:190px" />
+		<col style="width:140px" />
+		<col  />
+		<col  />
+	</colgroup>
+<thead style="display:none;">
+				<tr>
+					<th scope="col"></th>
+				</tr>
+			</thead><tbody>
+			<tr class="rgRow" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__0">
+				<td>34533</td><td>Amber Worldwide LLC</td><td>18611 FM 529, Suite 100</td><td>Cypress</td><td>TX</td><td>77433-8701</td>
+			</tr><tr class="rgAltRow" id="ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00__1">
+				<td>35084</td><td>EZE Amber Worldwide LLC</td><td>18611 FM 529, Suite 100</td><td>Cypress</td><td>TX</td><td>77433-8701</td>
+			</tr>
+			</tbody>
+
+		</table>	</div>
+		<div id='ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00_VirtualScroll' style='overflow-y:scroll;position:absolute;right: 0;top:0;width:18px;height:300px;'><div style='height:250000px;width:1px;' ></div></div>
+		</div>
+		<input id="ctl00_awhStoreSelPopup_telGridStoreSelection_ClientState" name="ctl00_awhStoreSelPopup_telGridStoreSelection_ClientState" type="hidden" />	</div>
+		
+
+                
+                <input type="button" name="ctl00$awhStoreSelPopup$btnClearSearchTrig" value="Clear Search" onclick="javascript:__doPostBack(&#39;ctl00$awhStoreSelPopup$btnClearSearchTrig&#39;,&#39;&#39;)" id="awhStoreSelPopup_btnClearSearchTrig" class="displayNone" />
+                <input type="button" name="ctl00$awhStoreSelPopup$btnSearchGrid" value="" onclick="javascript:__doPostBack(&#39;ctl00$awhStoreSelPopup$btnSearchGrid&#39;,&#39;&#39;)" id="awhStoreSelPopup_btnSearchGrid" class="displayNone" />
+                    
+            
+	</div>
+</div>
+
+            <div class="searchFooter"></div>
+
+
+        </div>
+
+        <div class="clearboth20"></div>
+
+    </div>
+
+   
+    <div class="modalFooter">
+
+        <input id="btnClosePopup" type="button" class="btnBlue" value="Close" onclick="CheckActiveStore();" />
+
+        <div class="clearboth20"></div>
+    </div>
+
+
+</div>
+
+
+<div id="warningStoreSelectPopup" class="modalWindow" >
+    <div class="modalHeader">
+        <div class="modalTitle">Active Store Warning</div>
+        <input id="btnWarningCloseX" type="button" value="X" onclick="Closepopup('warningStoreSelectPopup');" class="modalXBtn" />
+    </div>
+    <div class="modalContainer">
+        <div class="clearboth20"></div>
+
+        <div id="message" style="margin-left: 20px; font-size: 16px; font-weight: bold; color: #333333;">
+            <label id="lblWarning" style="font-weight: bold; font-size: 24px; color: #ff0000;">WARNING</label>
+
+            <p>You have chosen a different store number. Your request will affect this, and any other window(s) you currently have open in this browser.</p>
+            <p>If you have unsaved work in any window(s), please click cancel, and then save your work before changing your store number.</p>
+            <p>Otherwise, to continue without saving click ok.</p>
+        </div>
+   
+        <div><span class="warningCheckBox"><input id="awhStoreSelPopup_chkWarningPopup" type="checkbox" name="ctl00$awhStoreSelPopup$chkWarningPopup" /></span><span style="font-weight: bold; color: #333333;">Do not show this message again during this session.</span></div>
+
+    </div>
+    <div class="modalFooter">
+        <div class="clearboth20"></div>
+        <input id="btnWarningCancel" type="button" value="Cancel" onclick="Closepopup('warningStoreSelectPopup');" class="btnGray" />
+        <input type="submit" name="ctl00$awhStoreSelPopup$btnOKWarning" value="OK" id="awhStoreSelPopup_btnOKWarning" class="btnBlue" />
+
+            <div class="clearboth20"></div>
+            <div class="clearboth20"></div>
+    </div>
+</div>
+
+
+<input type="submit" name="ctl00$awhStoreSelPopup$triggerSelectStoreClose" value="" id="awhStoreSelPopup_triggerSelectStoreClose" class="displayNone" />
+<input type="submit" name="ctl00$awhStoreSelPopup$btnSelectStore" value="" id="awhStoreSelPopup_btnSelectStore" class="displayNone" />
+<input id="inputEndStoreSession" type="button" class="displayNone" onclick="EndStoreSession();" />
+<input type="submit" name="ctl00$awhStoreSelPopup$btnEndStoreSession" value="" id="awhStoreSelPopup_btnEndStoreSession" class="displayNone" />
+
+<input type="hidden" name="ctl00$awhStoreSelPopup$hdnSelectedIndex" id="awhStoreSelPopup_hdnSelectedIndex" />
+<input type="hidden" name="ctl00$awhStoreSelPopup$hdnMatchFound" id="awhStoreSelPopup_hdnMatchFound" />
+<input type="hidden" name="ctl00$awhStoreSelPopup$hdnActiveStore" id="awhStoreSelPopup_hdnActiveStore" />
+<input type="hidden" name="ctl00$awhStoreSelPopup$hdnCheckedWarningPopup" id="awhStoreSelPopup_hdnCheckedWarningPopup" />
+
+
+
+
+            <input type="hidden" name="ctl00$hdnNumberOfChainStores" id="hdnNumberOfChainStores" value="2" />
+
+            <input type="submit" name="ctl00$btnEndSession" value="" id="btnEndSession" class="displayNone" />
+           
+
+
+    <div id="updSessionPopup">
+	
+        <div id="sessionTimeoutPopup" class="modalWindow" style="width:600px;">
+            <div class="modalHeader">
+                <div class="modalTitle">Session Time Out</div>
+                
+            </div>
+            <div class="modalContainer">
+             <div class="clearboth20"></div>
+
+                <div id="message" style="margin-left:20px; font-size:16px; font-weight:bold; color:#333333;">
+                    <label id="lblWarning" style="font-weight:bold; font-size:24px; color:#ff0000;">WARNING</label>
+                
+                    <span id="lblClock"></span>
+                    <br />
+                    <br />
+                    Your session will expire in <span id="timerLeadZero" style="color:#ff0000;">0</span><span id="timerLabelMin" style="color:#ff0000;">5</span>:<span id="timerLabelSec" style="color:#ff0000;">00</span>
+                    <br />
+                    <br />
+                    Do you want to continue your work? 
+                </div>
+            </div>
+            <div class="modalFooter">
+                 <div class="clearboth20"></div>
+
+                 
+
+             
+                         <input type="submit" name="ctl00$btnSessionOK" value="OK" onclick="CloseSessionTimer();" id="btnSessionOK" class="btnBlue" />
+      
+                <div class="clearboth20"></div>
+            </div>
+        </div>
+                                
+</div>
+
+     
+
+    <div id="popupAlertMaster"  class="modalWindow" style="width:600px;">
+        <div  class="modalHeader">
+            <span id="lblPopupTitle" class="modalTitle" style="display:inline-block;width:500px;"></span>                      
+            <input type="button" value="X" onclick="Closepopup('popupAlertMaster');" class="modalXBtn" />
+        </div>
+        <div id="updModal">
+	
+                    <div id="modalContentAlertMaster" class="modalContainer" style="overflow:hidden">    
+                        <div style="padding-top:20px; padding-left:10px; width:90%; ">
+                            <span id="lblMsg" style="color:#333;"></span>                  
+                        </div>
+                    </div>
+                
+</div> 
+        <div class="modalFooter">
+            <div class="clearboth20"></div>
+            <input type="button" value="OK" onclick="Closepopup('popupAlertMaster');" class="btnBlue" />
+            <div class="clearboth20"></div>
+        </div>
+    </div>
+    
+                                       
+        </div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadAjaxLoadingPanel, {"initialDelayTime":0,"isSticky":true,"minDisplayTime":0,"skin":"","uniqueID":"ctl00$awhStoreSelPopup$telAjaxLoadingPanel","zIndex":90000}, null, null, $get("awhStoreSelPopup_telAjaxLoadingPanel"));
+});
+
+WebForm_InitCallback();Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadGrid, {"ClientID":"ctl00_awhStoreSelPopup_telGridStoreSelection","ClientSettings":{"AllowAutoScrollOnDragDrop":true,"EnableRowHoverStyle":true,"ShouldCreateRows":true,"DataBinding":{},"Selecting":{"CellSelectionMode":0,"AllowRowSelect":true,"EnableDragToSelectRows":true},"Scrolling":{"AllowScroll":true,"SaveScrollPosition":true,"ScrollHeight":"300px","UseStaticHeaders":true},"Resizing":{},"ClientMessages":{},"KeyboardNavigationSettings":{"AllowActiveRowCycle":false,"EnableKeyboardShortcuts":true,"FocusKey":89,"InitInsertKey":73,"RebindKey":82,"ExitEditInsertModeKey":27,"UpdateInsertItemKey":13,"DeleteActiveRow":127,"ExpandDetailTableKey":39,"CollapseDetailTableKey":37,"SaveChangesKey":85,"CancelChangesKey":67},"Animation":{},"Virtualization":{"EnableVirtualization":true,"ItemsPerView":50}},"Skin":"Default","UniqueID":"ctl00$awhStoreSelPopup$telGridStoreSelection","_activeRowIndex":"","_controlToFocus":"","_currentPageIndex":0,"_defaultDateTimeFormat":"M/d/yyyy h:mm:ss tt","_editIndexes":"[]","_embeddedSkin":false,"_gridTableViewsData":"[{\"ClientID\":\"ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00\",\"UniqueID\":\"ctl00$awhStoreSelPopup$telGridStoreSelection$ctl00\",\"PageSize\":50,\"PageCount\":1,\"EditMode\":\"EditForms\",\"AllowPaging\":true,\"CurrentPageIndex\":0,\"VirtualItemCount\":2,\"AllowMultiColumnSorting\":false,\"AllowNaturalSort\":true,\"AllowFilteringByColumn\":false,\"PageButtonCount\":10,\"HasDetailTables\":false,\"HasMultiHeaders\":false,\"CheckListWebServicePath\":\"\",\"VirtualizationDataAsJSON\":\"[{\\\"StoreNo\\\":\\\"34533\\\",\\\"StoreName\\\":\\\"Amber Worldwide LLC\\\",\\\"StoreAddress\\\":\\\"18611 FM 529, Suite 100\\\",\\\"StoreCity\\\":\\\"Cypress\\\",\\\"StoreState\\\":\\\"TX\\\",\\\"StoreZipCode\\\":\\\"77433-8701\\\"},{\\\"StoreNo\\\":\\\"35084\\\",\\\"StoreName\\\":\\\"EZE Amber Worldwide LLC\\\",\\\"StoreAddress\\\":\\\"18611 FM 529, Suite 100\\\",\\\"StoreCity\\\":\\\"Cypress\\\",\\\"StoreState\\\":\\\"TX\\\",\\\"StoreZipCode\\\":\\\"77433-8701\\\"}]\",\"TotalItemsCount\":2,\"LoadingPanelID\":\"awhStoreSelPopup_telAjaxLoadingPanel\",\"GroupLoadMode\":\"Server\",\"PagerAlwaysVisible\":false,\"changePageSizeComboBoxTopClientID\":\"ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00_ctl02_ctl00_PageSizeComboBox\",\"changePageSizeComboBoxClientID\":\"ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00_ctl03_ctl01_PageSizeComboBox\",\"IsItemInserted\":false,\"clientDataKeyNames\":[],\"hasDetailItemTemplate\":false,\"_dataBindTemplates\":false,\"_selectedItemStyle\":\"\",\"_selectedItemStyleClass\":\"rgSelectedRow selectedRow\",\"_columnsData\":[{\"UniqueName\":\"StoreNo\",\"Resizable\":true,\"Reorderable\":true,\"Selectable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"ColumnGroupName\":\"\",\"Editable\":true,\"SortExpression\":\"StoreNo\",\"DataTypeName\":\"System.String\",\"DataField\":\"StoreNo\",\"Display\":true},{\"UniqueName\":\"StoreName\",\"Resizable\":true,\"Reorderable\":true,\"Selectable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"ColumnGroupName\":\"\",\"Editable\":true,\"SortExpression\":\"StoreName\",\"DataTypeName\":\"System.String\",\"DataField\":\"StoreName\",\"Display\":true},{\"UniqueName\":\"StoreAddress\",\"Resizable\":true,\"Reorderable\":true,\"Selectable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"ColumnGroupName\":\"\",\"Editable\":true,\"SortExpression\":\"StoreAddress\",\"DataTypeName\":\"System.String\",\"DataField\":\"StoreAddress\",\"Display\":true},{\"UniqueName\":\"StoreCity\",\"Resizable\":true,\"Reorderable\":true,\"Selectable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"ColumnGroupName\":\"\",\"Editable\":true,\"SortExpression\":\"StoreCity\",\"DataTypeName\":\"System.String\",\"DataField\":\"StoreCity\",\"Display\":true},{\"UniqueName\":\"StoreState\",\"Resizable\":true,\"Reorderable\":true,\"Selectable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"ColumnGroupName\":\"\",\"Editable\":true,\"SortExpression\":\"StoreState\",\"DataTypeName\":\"System.String\",\"DataField\":\"StoreState\",\"Display\":true},{\"UniqueName\":\"StoreZipCode\",\"Resizable\":true,\"Reorderable\":true,\"Selectable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"ColumnGroupName\":\"\",\"Editable\":true,\"SortExpression\":\"StoreZipCode\",\"DataTypeName\":\"System.String\",\"DataField\":\"StoreZipCode\",\"Display\":true}]}]","_masterClientID":"ctl00_awhStoreSelPopup_telGridStoreSelection_ctl00","_shouldFocusOnPage":false,"allowMultiRowSelection":false,"clientStateFieldID":"ctl00_awhStoreSelPopup_telGridStoreSelection_ClientState","expandItems":{}}, {"rowSelected":GetSelectedItemIndex}, null, $get("ctl00_awhStoreSelPopup_telGridStoreSelection"));
+});
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadAjaxPanel, {"clientEvents":{OnRequestStart:"",OnResponseEnd:""},"enableAJAX":true,"enableHistory":false,"links":[],"loadingPanelID":"awhStoreSelPopup_telAjaxLoadingPanel","styles":[],"uniqueID":"ctl00$awhStoreSelPopup$telAjaxPanel1"}, null, null, $get("ctl00_awhStoreSelPopup_telAjaxPanel1"));
+});
+//]]>
+</script>
+</form>
+</body>
+</html>

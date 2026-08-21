@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Detail - EJD Portal</title>
+    <link href="/WhItemDetail/Content/bootstrap-css?v=45xEyUKnIZgCL2vs0p_OEC0YtX_JijntjZColyOCPUE1" rel="stylesheet"/>
+
+    <link href="/WhItemDetail/Content/kendo-theme?v=CTYtUXImB-YjX41duA42Bhm_h9p9ZaIpaUZ871OUs981" rel="stylesheet"/>
+
+
+    <script src="/WhItemDetail/bundles/jquery?v=N2YlHnRI7it2_JoqUZTYWxPtx-s61zIGkk78Q0eabPM1"></script>
+
+    <script src="/WhItemDetail/bundles/jquery-ajax?v=Xuam6TWPhcGt1QT7p5fexG3T-XZA9hjh88zJ89jkDQQ1"></script>
+
+
+    <script src="/WhItemDetail/bundles/kendo?v=j7AbqOgQ06iWdEdMmrHoDWrCHzzTpPofcSnVtAJX4Os1"></script>
+
+    <script src="/WhItemDetail/bundles/bootstrap?v=jHH9BKdvvgYJFRGNJRym2yj68GAUuysiPLsaOgjvGJA1"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <script src="/WhItemDetail/bundles/commonScript?v=By5ielrdJ_hP9SiM6xitanZIhfwTVyZ25W6jqKtgBvY1"></script>
+
+    <script src="https://cdn.groupbycloud.com/gb-tracker-client-5.1.2.min.js"></script>
+
+    <script>
+    try {
+        (function (h, o, u, n, d) {
+            h = h[d] = h[d] || { q: [], onReady: function (c) { h.q.push(c) } }
+            d = o.createElement(u); d.async = 1; d.src = n
+            n = o.getElementsByTagName(u)[0]; n.parentNode.insertBefore(d, n)
+        })(window, document, 'script', 'https://www.datadoghq-browser-agent.com/us3/v5/datadog-rum.js', 'DD_RUM');
+        window.DD_RUM.onReady(function () {
+            console.log("ddog onready start");
+            window.DD_RUM.init({
+                clientToken: 'pub89fcdb702f03b0981514472526dfc770',
+                applicationId: '16f6b6d9-ca83-4a0d-9732-7bb7727b10b2',
+                site: 'us3.datadoghq.com',
+                service: 'ejd-portal',
+                env: 'prod',
+                allowedTracingUrls: ["https://ejdportal.com","https://whwebapps.aceservices.com"],
+                sessionSampleRate: 100,
+                sessionReplaySampleRate: 10,
+                trackUserInteractions: true,
+                trackResources: true,
+                trackLongTasks: true,
+                defaultPrivacyLevel: 'mask-user-input',
+                usePartitionedCrossSiteSessionCookie: true,
+                trackSessionAcrossSubdomains: true
+            });
+            console.log("ddog onready end");
+            console.log("ddog env var set start");
+            var ddStoreNumber = window.ReadCookie("ActiveStoreNumber");
+            var ddUserId = window.ReadCookie("UserID");
+            var ddUserType = window.ReadCookie("UserType");
+            window.DD_RUM.setUser({
+                id: ddUserId,
+                name: ddUserId,
+                storeNumber: ddStoreNumber,
+                userType: ddUserType
+            });
+            console.log("ddog env var set end");
+        });
+    } catch (ex) {
+        console.log("ddog error");
+    }
+    </script>
+
+</head>
+<body>
+    <div id="onOrderDetailPopupDetail"></div>
+    <div id="dropshipCartModal"></div>
+    <div id="dropshipOrderDiscountContent"></div>
+    <div id="rscCartModal"></div>
+    <div id="quantityOnOrderPopupDetail"></div>
+
+    <div id="divLoading" style="margin: 0px; padding: 0px; position: fixed; right: 0px; top: 0px; width: 100%; height: 100%; background-color: #666666; z-index: 30001; opacity: .8; filter: alpha(opacity=70);display:none">
+        <div style="font-size: 26px; position: absolute; top: 40%; left: 42.3%; color: White;">
+            <img src="/WhItemDetail/Images/loading_gif.gif" style="display:inline-flex; margin-left:35%"/>
+            <p>Loading, please wait...</p>
+        </div>
+    </div>
+    <div class="container body-content">
+        
+
+
+
+
+
+
+
+<link href="/WhItemDetail/Content/itemDetail-css?v=-7PzU5io89Xu2LGVLCtM6WdKBlz1tiYqvSOeglS_g0Q1" rel="stylesheet"/>
+
+<div class="modal fade" id="multipleSkuPopup" tabindex="-1" aria-labelledby="multipleSkuPopupLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content multipleSkuModel">
+            <div class="modal-header">
+                <h5 class="modal-title" id="multipleSkuPopupLabel" data-bs-toggle="tooltip" data-bs-placement="top" title="Liquid IV Lemon-Lime Drink Mix 0.56 oz">
+                    -
+                    
+                        <span>...</span>
+                </h5>
+                <button type="button" class="btn-close multipleSkuCloseBtn" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Replacement SKU<br /><br /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-secondary onOrderBtn" style="background-color: #0066b2;" data-bs-dismiss="modal">OK</button>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="validationMessagesPopup">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title modalTitle" id="messagePopupTitle"></span>
+                <button type="button" class="btn-close modalClose" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6 id="messagePopupInformation" />
+            </div>
+            <div class="modal-footer popupFooter">
+                <button type="button" class="btn btn-secondary popupButton" id="messagePopupButton" onclick="MessagePopupClick()"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="ProductDetailPrint container" id="divPrintPopUp" style="width: 930px; display: none;">
+    <div id="intabdiv6" style="height: auto;">
+        <div id="printTopSection" class="PrintCharDescContainer container-fluid">
+            <div style="padding-top: 10px;" class="row">
+                <div id="printContentLeftSection" class="col-5">
+                    <div style="text-align:center; font-size: 36px; font-weight: bold;" id="divPrintSKU">6062475</div>
+                    <div style="text-align:center; font-size: 12px; color: #333;" id="divPrintShortDesc">DRINK MIX LEMON LIME 3PK</div>
+                    <div class="ProductImageView mt-4 mb-4">
+                        <div style="text-align: center">
+                            <img src="https://images.ejdportal.com/60/62/6062475_A.eps_High.jpg" id="PrintSkuImg" alt="ProdItem" style="visibility: visible; max-height: 200px; max-width: 200px; opacity: 1; margin: 2px;" />
+                        </div>
+                    </div>
+                    <div class="ItemSpecValue" id="divPrintRomanceTxt" style="text-align:left;" >Hydration Multiplier is a great-tasting, non-GMO electrolyte drink mix powered by CTT to deliver hydration to the bloodstream faster. With a sunny mix of citrus notes, Lemon Lime is equal parts zesty and refreshing.</div>
+                </div>
+                <div class="col-7">
+                    <div>
+                        <table class="printTable">
+                            <tr>
+                                <td>
+                                    <div class="ItemSpecificationRow">
+                                        <label class="floatleft">Department:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintDepartment">Home and Decor</div>
+                                        <div class="clearboth"></div>
+                                    </div>
+                                    <div class="ItemSpecificationRow">
+                                        <label class="floatleft">Category:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintCategory">Food and Beverage</div>
+                                        <div class="clearboth"></div>
+                                    </div>
+                                    <div class="ItemSpecificationRow">
+                                        <label class="floatleft">Sub-category:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintSubCategory">Drink Mixes</div>
+                                        <div class="clearboth"></div>
+                                    </div>
+
+                                    <div id="divPrintCustomerSkuSection" class="ItemSpecificationRow">
+                                        <label class="floatleft">Customer SKU:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintCustomerSku"></div>
+                                        <div class="clearboth"></div>
+                                    </div>
+
+                                    <div class="ItemSpecificationRow">
+                                        <label class="floatleft">EJD SKU:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintEjdSku">6062475</div>
+                                        <div class="clearboth"></div>
+                                    </div>
+                                    <div class="ItemSpecificationRow">
+                                        <label class="floatleft">Vendor:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintVendor">55882-MIDWEST DISTRIBUTION INC</div>
+                                        <div class="clearboth"></div>
+                                    </div>
+
+                                    <div class="ItemSpecificationRow">
+                                        <label class="floatleft">Mfr #:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintMFG">LVM0301</div>
+                                        <div class="clearboth"></div>
+                                    </div>
+                                    <div class="ItemSpecificationRow">
+                                        <label class="floatleft">UPC:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintUPC">850021474744   </div>
+                                        <div class="clearboth"></div>
+                                    </div>
+                                    <div class="ItemSpecificationRow">
+                                        <label class="floatleft">Your Retail:</label>
+                                        <div class="ItemSpecValue floatleft" id="divPrintYourRetail">$8.99</div>
+                                        <div class="clearboth"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="mt-2">
+                            <div id="divPrintExtendedDescription" style="font-size: 18px; font-weight: bold">Liquid IV Lemon-Lime Drink Mix 0.56 oz</div>
+                            <table class="printTable" style="height: 100px;">
+                                <tr>
+                                    <td style="width: 250px;">
+                                        <ul class="ProdDetailsList" style="padding-left:20px; font-size:12px;">
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; clear: both;">
+                <input type="button" id="btnPrint" style="position: relative; margin-left: 10px;" value="Print" />
+            </div>
+            <div class="clearboth" style="padding-top: 10px;"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+    <div class="containerItemDetail">
+        <div class="itemDetails">
+            <div class="itemDetailsHeader row">
+                    <div id="itemdetails_hyperlink" class="col-6">
+                        <a id="tools" class="hyperLink deptBcrumb" onclick="loadBreadcrumbSearch('DEPT');">Home and Decor</a>  /  <a id="handTools" class="hyperLink categBcrumb" onclick="loadBreadcrumbSearch('CATEG');">Food and Beverage</a>  /  <a id="clawhammers" class="hyperLink subCategBcrumb" onclick="loadBreadcrumbSearch('SUBCATEG');">Drink Mixes</a>
+                    </div>
+                <div id="itemdetails_errorlink" class="itemDetailsErrorLink col-6">
+                    <a href="#" onclick="openReport(6062475);" id="reportErrors" class="errorLink reportLink">Report Errors</a>
+                    <a id="print" class="errorLink" onclick="openPrintDetails();" href="#">Print</a>
+                </div>
+            </div>
+            <div class="row me-3">
+                <div class="col-7">
+                    <!--Product Gallery-->
+                    <div class="itemInformationContainer">
+                        <div class="headerLongDescTop mt-3 pe-3">
+                            <div class="longDescription fs-5 ms-3 fw-bold">
+                                <span>
+                                    Liquid IV Lemon-Lime Drink Mix 0.56 oz
+                                </span>
+                                <br />
+                            </div>
+                        </div>
+
+                        <div class="headerSkuDataBarTop mt-1 pe-3">
+                            <div class="leftHeaderSkuDataSection">
+                                <div class="skuContainer">
+                                    <span id="skunum" class="fs-6 pe-3">
+                                        SKU: <strong>6062475</strong>
+                                    </span>
+                                </div>
+                                <div class="mfgContainer">
+                                    <span id="spnMfgNr" class="fs-6 pe-3">
+                                        MFR: <strong>LVM0301</strong>
+                                    </span>
+                                </div>
+                                <br />
+                                <div class="vendorInformationContainer mt-1 ms-3">
+                                    <span id="vendorInfor" class="fs-6 pe-2">
+                                        VENDOR:
+                                    </span>
+                                    <a class="text-primary text-decoration-underline fs-6" href="#vendorInfoContent" onclick="tabClick(event, 'vendorInfo','vendorInfoText','vendorInfoContent')">
+                                        55882  - MIDWEST DISTRIBUTION INC
+                                    </a>
+                                </div>
+                                <br />
+                            </div>
+
+                            <div class="marginleft" style="text-align:center !important;">
+                                <div class="imagesectionContainer d-flex w-100">
+                                    <div class="moreImages imageContainer overflow-y-auto overflow-x-hidden mb-md-2 ms-3">
+                                    </div>
+                                    <div class="imgLoad floatLeft mb-md-2 d-flex flex-column">
+                                        <div class="scrollViewimg">
+                                            <div class="mainPhoto w-100 h-100">
+                                                <img id="imgMain" src="https://images.ejdportal.com/60/62/6062475_A.eps_High.jpg" onerror="imgError(this);" />
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-row justify-content-end badgeSection">
+                                                <div class="restrictedBadge d-flex">
+                                                    <span class="badge bg-danger rounded-0 align-content-center flex-1"></span>
+                                                    <div class="right">
+                                                        <div class="divRestrictions"></div>
+                                                        <i></i>
+                                                    </div>
+                                                </div>
+                                                <div class="statusBadge d-flex flex-1">
+                                                    <span class="badge rounded-0 align-content-center flex-1"></span>
+                                                </div>
+                                                <div class="promoDiv d-flex">
+                                                    <button type="button" class="badge rounded-0 align-content-center flex-1" onclick="goToPromotions();"></button>
+                                                </div>
+                                                <div class="promoErrorDiv d-flex">
+                                                    <span class="badge rounded-0 align-content-center flex-1"></span>
+                                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="viewAllByVendor d-flex justify-content-between mb-2">
+                                    <button class=" btnViewAllByVendor px-2 py-2" onclick="loadSearchPage('%7b%22CurrentPage%22%3a0%2c%22QueryText%22%3a%22%22%2c%22FilterQuery%22%3anull%2c%22MinMatch%22%3anull%2c%22CustomerGroup%22%3anull%2c%22CustomerReference%22%3anull%2c%22CustomerCompany%22%3anull%2c%22RSC_CD%22%3anull%2c%22PricingGroup%22%3anull%2c%22StoreNumber%22%3anull%2c%22FacetList%22%3anull%2c%22Prefilter%22%3a%5b%22Vendor%3aMIDWEST+DISTRIBUTION+INC%22%5d%2c%22SortBy%22%3anull%2c%22StartIndex%22%3a0%2c%22ResultsPerPage%22%3a0%2c%22IsTypeAheadGrouped%22%3afalse%2c%22IsSelectedFromTypeAhead%22%3afalse%2c%22IsSelectedFromRelated%22%3afalse%2c%22DisplayBmcIncentive%22%3anull%2c%22TypeaheadField%22%3a%22Vndr_Tx%22%2c%22SearchPageAction%22%3anull%2c%22Related%22%3anull%2c%22QuantityBuyFlag%22%3anull%2c%22UserId%22%3anull%2c%22UserCode%22%3anull%2c%22BrowseCatalogFlag%22%3anull%2c%22NewItemFlag%22%3anull%2c%22CanceltemFlag%22%3anull%2c%22ZeroResultsFlag%22%3anull%2c%22IsMobileDevice%22%3afalse%2c%22IsSpellCheckOff%22%3afalse%2c%22IsEjdHierarchySearch%22%3afalse%7d');">View All By This Vendor</button>
+                                    <div class="prop65Container">
+                                        <img src="/WhItemDetail/Content/images/Prop65_New_Design.jpg" height="25" />
+                                        <div class="tooltipIconCntP65">
+                                            <div class="tooltip_shiment_content bg-white border border-2 border-secondary px-2">
+                                                <div class="prop65-display py-1 w-auto d-inline-block text-dark" style="font-size:14px;">
+                                                    <img src="/WhItemDetail/Content/images/Prop65_New_Design.jpg" alt="warning" height="35"/><b>WARNING:</b>
+                                                </div>
+                                                <div class="clearboth"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Product Gallary End-->
+                </div>
+                <div class="col-5 ps-0">
+                    <!--Shopping Cart-->
+                    <div class="shoppingCartContainer">
+                            <div class="rscShoppingContainer mb-3" id="ShoppingCartContainer">
+                                <div class="rscSection">
+                                    <div class="text-black text-uppercase">RSC: <b>Dallas, TX</b></div>
+                                    <div class="contain">
+                                        <div class="text-black text-uppercase">RSC QTY:  <b>300</b></div>
+                                            <a class="onOrder" onclick="onOrderDetails()"><b> ON ORDER</b> - DUE: <span>SEP 16, 2026</span></a>
+                                    </div>
+
+                                                                            <div class="cardBox">
+                                            <div id="" class="boxRu costBox"><span class="condensedFont">Cost</span> <div class="amount">$6.14 <br />$36.84</div></div>
+                                            <div class="boxRu omBox"><span class="condensedFont">OM</span><div class="amount"> - <br /> 6</div></div>
+                                            <div id="" class="boxRu retailStoreBox"><span class="condensedFont">Store Retail</span><div class="amount">$8.99</div></div>
+                                        </div>
+                                </div>
+                            </div>
+                        
+                        <!--Shopping Cart End-->
+                        <!--Shopping Method-->
+                            <div class="shipmethodContainer">
+                                <div class="shipMethod">
+                                    <div id="addNewCart" class="addNewCart" style="display:none;">
+                                        <div id="popupMessageContainer">
+                                            <p style="margin-bottom: 25px;" id="popupMessage"><b>Shopping cart name</b> (required) </p>
+                                        </div>
+                                        <div class="cartTextArea">
+                                            <input id="ShoppingCartName" name="ShoppingCartName" style="width:220px;" /><script>
+	kendo.syncReady(function(){jQuery("#ShoppingCartName").kendoTextBox({"placeholder":"Enter Shopping Cart Name"});});
+</script>
+                                        </div>
+                                        <div class="k-dialog-buttongroup k-dialog-button-layout-stretched newCartButton">
+                                            <button class="k-button cancelButton" onclick="cancelNewCartPopup()" style="border-radius: 3px;" id="cancel">Cancel</button>
+                                            <button class="k-button createButton" style="border-radius: 3px;" id="confirmCreate" onclick="createNewBasket()">Create</button>
+                                        </div>
+                                    </div>
+                                    <p class="fs-5"><strong>Ship Method</strong></p>
+                                        <button class="orderButton" id="rscButton" onclick="callRsc()">RSC Order</button>
+                                    
+                                    <div id="shoppingControl">
+                                        <div class="shoppingCart fs-5" id="shoppingCart"><strong>Shopping Cart</strong></div>
+                                        <div class="row">
+                                            <div class="col-4">
+                                                <div class="shoppingCartDropdown" id="shoppingCartDropdownId">
+                                                    <input class="form-control" disabled="disabled" id="ShoppingCartDropdown" name="ShoppingCartDropdown" type="text" /><script>
+	kendo.syncReady(function(){jQuery("#ShoppingCartDropdown").kendoDropDownList({"change":onShoppingCartDropdownChange,"dataBound":onDataBound,"dataSource":{"transport":{"read":{"url":"/WhItemDetail/RSCCart/BindCartDropdown"},"prefix":""},"error":onKendoDropDownListDataBindError,"schema":{"errors":"Errors"}},"dataTextField":"Text","filter":"contains","height":400,"template":"\u003cdiv class=\u0027dropdownItem\u0027\u003e#: Text #\u003c/div\u003e","dataValueField":"Value","optionLabel":"My Shopping Cart"});});
+</script>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="countButton">
+                                            <button class="counter buttonMinus counterDisable" id="btnStepperMinus" onclick="decreaseCount()">-</button>
+                                            <span id="spnCartQuantity" class="countBox" contenteditable="true" onblur="AllocationCheck();">0</span>
+                                            <button class="counter buttonPlus" id="btnStepperPlus" onclick="increaseCount()">+</button>
+                                        </div>
+
+
+                                        <button id="addToCartBtn" class="addToCart" onclick="addToCart();">
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                    <div id="divWarehouseBannerShipBlock" class="col-12 warehouseTooltip" style="min-height: 35px; background-color: #f1ea7a; line-height: 30px; display:none; margin-top:20px">
+                                        <div style="color: black; font-weight: bold; text-align: center; font-size : 20px;">Available in other warehouses</div>
+                                        <div class="top">
+                                            <div id="divWarehouseBannerInstructions">
+                                                To add to cart, close this pop-up and use the <strong>'See availability in other warehouses'</strong> button
+                                            </div>
+                                            <i></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <!--Shopping Method End-->
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div id="rsc">
+                            <!--Rsc Table-->
+                            <div id="rscValue" style="display:none">
+                                <table class="table table-bordered rscDetail">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2"> RSC </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="2" class="rscDetailTr">
+                                                <div class="text-black text-uppercase">RSC: <b>Dallas, TX</b></div>
+                                                <div class="text-black text-uppercase">RSC QTY: <b>300</b></div>
+                                                    <a class="onOrder" onclick="onOrderDetails()"><b> ON ORDER</b> - DUE: <span>SEP 16, 2026</span></a>
+                                            </td>
+                                        </tr>
+                                            <tr>
+                                                <td class="rscDetailTd w-50">Each Cost</td>
+                                                <td class="rscDetailTd w-50 eachCostTd">$6.14</td>
+                                            </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Order Multiple(OM)</td>
+                                            <td class="rscDetailTd w-50">6</td>
+                                        </tr>
+                                        
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Unit Of Measure (UOM)</td>
+                                            <td class="rscDetailTd w-50">BX/3</td>
+                                        </tr>
+                                                                                <tr>
+                                            <td class="rscDetailTd w-50">OM Weight</td>
+                                            <td class="rscDetailTd w-50">0.84 lbs</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">MFR #</td>
+                                            <td class="rscDetailTd w-50">LVM0301</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Velocity</td>
+                                            <td class="rscDetailTd w-50">B</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Defective Goods Policy</td>
+                                            <td class="rscDetailTd w-50">C </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">UPC</td>
+                                            <td class="rscDetailTd w-50">
+                                                <div>
+                                                        <span> 850021474744  </span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Returnable</td>
+                                            <td class="rscDetailTd w-50">No</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Hazardous Material</td>
+                                            <td class="rscDetailTd w-50">No</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Country of Origin</td>
+                                            <td class="rscDetailTd w-50">USA</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Tariff Code</td>
+                                            <td class="rscDetailTd w-50">2106906785</td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+                            </div>
+                            <div id="notRscValue" style="display:none">
+                                <table class="table table-bordered rscDetail">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2"> RSC </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="2" class="rscHeading"><p class="rscHead">Not Available<br> in RSC</p></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Unit Of Measure (UOM)</td>
+                                            <td class="rscDetailTd w-50">BX/3</td>
+                                        </tr>
+                                                                                <tr>
+                                            <td class="rscDetailTd w-50">OM Weight</td>
+                                            <td class="rscDetailTd w-50">0.840 lbs</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">MFR #</td>
+                                            <td class="rscDetailTd w-50">LVM0301</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">Defective Goods Policy</td>
+                                            <td class="rscDetailTd w-50">C </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="rscDetailTd w-50">UPC</td>
+                                            <td class="rscDetailTd w-50">
+                                                <div>
+                                                        <span> 850021474744  </span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
+                            <!--Rsc Table End-->
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <!--Dropship Table-->
+
+                        <!--Dropship Table End-->
+                    </div>
+                </div>
+                <div id="tabcontainer" class="align-bottom tabContainer">
+                    <button class="tabLink" id="productOverView" onclick="tabClick(event, 'productOverView','productOverViewText','productOverviewContent')"><span class="tabText" id="productOverViewText">Product Overview</span></button>
+                    <button class="tabLink" id="specs" onclick="tabClick(event, 'specs','specsText','specsContent')"><span class="tabText" id="specsText">Specs</span></button>
+                    <button class="tabLink" id="evaluate" onclick="tabClick(event, 'evaluate','evaluateText','evaluateContent')"><span class="tabText" id="evaluateText">Evaluate</span></button>
+                    <button class="tabLink" id="vendorInfo" onclick="tabClick(event, 'vendorInfo','vendorInfoText','vendorInfoContent')"><span class="tabText" id="vendorInfoText">Vendor Info</span></button>
+                    <div>
+                        <!--Product OverView-->
+                        <div id="productOverviewContent" class="tabContent productOverviewContent">
+                            <div class="itemHeader">
+                                <span>DRINK MIX LEMON LIME 3PK</span>
+                                <br/>
+                                <span>Hydration Multiplier is a great-tasting, non-GMO electrolyte drink mix powered by CTT to deliver hydration to the bloodstream faster. With a sunny mix of citrus notes, Lemon Lime is equal parts zesty and refreshing.</span>
+                            </div>
+                            <div class="container">
+                                <ul id="liDescription" class="productLiDesc">
+                                            <li>Hydrates faster than water alone</li>
+                                            <li>5 essential vitamins B3, B5, B6, B12 and vitamin C</li>
+                                            <li>Non-GMO and no artificial ingredients</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!--Product Overview End-->
+                        <!--Specs-->
+                        <div id="specsContent" class="tabContent specsContent">
+                            <div class="mb-2">
+                                <h6><strong>Liquid IV Lemon-Lime Drink Mix 0.56 oz</strong></h6>
+                                <span>Related Documents</span>
+                            </div>
+                            <a href="http://ace.infotrac.net/getmsds.aspx?SKU=6062475" class="relatedDocsLink" target="_blank">Safety Data Sheet</a>
+                                                        <div class="container mt-3">
+                                <ul id="liDescription" class="productLiDesc" runat="server">
+                                        <li>Brand Name: Liquid IV </li>
+                                        <li>Flavor: Lemon-Lime </li>
+                                        <li>Product Type: Drink Mix </li>
+                                        <li>Container Size: 0.56 oz </li>
+                                        <li>Packaging Type: Pouch </li>
+                                        <li>Number in Package: 3 pk </li>
+                                        <li>Product Form: Powder</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!--Specs Tab Ends-->
+                        <!--Evaluate Tab-->
+                        <div id="evaluateContent" class="tabContent">
+                            <div id="evaluateContaier">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr class="evaluateFirstTable">
+                                                <th scope="col" class="evaluateFirstTh">Each Cost</th>
+                                                                                            <th scope="col" class="evaluateFirstTh">Store Retail/Margin:</th>
+                                                <th scope="col" class="evaluateFirstTh">Competitive Retail/Margin:</th>
+                                                <th scope="col" class="evaluateFirstTh">Market Retail/Margin:</th>
+                                                <th scope="col" class="evaluateFirstTh">Premium Retail/Margin:</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="evaluateFirstTable">
+                                                <td class="evaluateFirstTr evalCostTd"> $6.14</td>
+                                                                                            <td class="evaluateFirstTr">$8.99 / 31.7%</td>
+                                                <td class="evaluateFirstTr">$7.99 / 23.2%</td>
+                                                <td class="evaluateFirstTr">$8.99 / 31.7%</td>
+                                                <td class="evaluateFirstTr">$9.59 / 36.0%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="historyContent">
+                                    <p><strong>History</strong> Updated: </p>
+                                    <p class="small">
+                                        Store on Order:
+                                            <a class="link-dark text-decoration-underline pointer" onclick="getQuantityOnOrderDetails()">0</a>
+                                    </p>
+                                </div>
+
+                                <div class="grid sharedStyle purchaseHistoryGrid" id="grid2">
+                                    <!-- RSC Purchase History -->
+                                    <table class="table table-bordered" id="rscTable">
+                                        <thead>
+                                            <tr class="purchaseHistoryTable">
+                                                <th class="evaluateSkuType">RSC</th>
+                                                    <th class="evaluateDropshipTh">Jan</th>
+                                                    <th class="evaluateDropshipTh">Feb</th>
+                                                    <th class="evaluateDropshipTh">Mar</th>
+                                                    <th class="evaluateDropshipTh">Apr</th>
+                                                    <th class="evaluateDropshipTh">May</th>
+                                                    <th class="evaluateDropshipTh">Jun</th>
+                                                    <th class="evaluateDropshipTh">Jul</th>
+                                                    <th class="evaluateDropshipTh">Aug</th>
+                                                    <th class="evaluateDropshipTh">Sep</th>
+                                                    <th class="evaluateDropshipTh">Oct</th>
+                                                    <th class="evaluateDropshipTh">Nov</th>
+                                                    <th class="evaluateDropshipTh">Dec</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="purchaseHistoryTable">
+                                                <th class="evaluateDropshipRow">Prior Year</th>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                            </tr>
+                                            <tr class="purchaseHistoryTable">
+                                                <th class="evaluateDropshipRow">YTD</th>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <!-- Dropship Purchase History -->
+                                    <table class="table table-bordered" id="dropshipTable">
+                                        <thead>
+                                            <tr class="purchaseHistoryTable">
+                                                <th class="evaluateSkuType evaluateDropship">Dropship</th>
+                                                    <th class="evaluateDropshipTh">Jan</th>
+                                                    <th class="evaluateDropshipTh">Feb</th>
+                                                    <th class="evaluateDropshipTh">Mar</th>
+                                                    <th class="evaluateDropshipTh">Apr</th>
+                                                    <th class="evaluateDropshipTh">May</th>
+                                                    <th class="evaluateDropshipTh">Jun</th>
+                                                    <th class="evaluateDropshipTh">Jul</th>
+                                                    <th class="evaluateDropshipTh">Aug</th>
+                                                    <th class="evaluateDropshipTh">Sep</th>
+                                                    <th class="evaluateDropshipTh">Oct</th>
+                                                    <th class="evaluateDropshipTh">Nov</th>
+                                                    <th class="evaluateDropshipTh">Dec</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="purchaseHistoryTable">
+                                                <th class="evaluateDropshipRow">Prior Year</th>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                            </tr>
+                                            <tr class="purchaseHistoryTable">
+                                                <th class="evaluateDropshipRow">YTD</th>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                                    <td class="evaluateDropshipTr">0</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Evaluate End-->
+                        <!--Vendor Info-->
+                        <div id="vendorInfoContent" class="tabContent vendorInfoContent">
+                            <p id="text">
+                                <strong>MIDWEST DISTRIBUTION INC # 55882</strong>
+                                <div class="vendorInfo">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <strong>Departments</strong>
+                                            <ul>
+                                                        <li>Home and Decor</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-4">
+                                                <strong>Defective Goods Address</strong> <br />
+                                                MIDWEST DISTRIBUTION INC <br />
+                                                 <br />
+                                                  
+                                            </div>
+                                            <div class="col-4">
+                                                <strong>Dropship</strong> 
+                                                <ul>
+                                                    <li>Minimum Order Requirements: $200.00</li>
+                                                    <li>Freight Terms: </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <strong>Defective Goods Address</strong> <br />
+                                            MIDWEST DISTRIBUTION INC <br />
+                                             <br />
+                                              
+                                        </div>
+                                        <div class="col-4">
+                                            <strong>Dropship</strong>
+                                            <ul>
+                                                <li>Minimum Order Requirements: $200.00</li>
+                                                <li>Freight Terms: </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <strong>Defective Goods</strong>
+                                            <ul>
+                                                <li>Defective Goods Code: C</li>
+                                                <li>
+                                                    Vendor Will Credit Customer for Return Freight: 
+                                                </li>
+
+                                                <li>
+                                                    Return Freight COLLECT to Vendor: 
+                                                </li>
+
+                                                <li>Return Freight PREPAID to Vendor: </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-4">
+                                            <strong>Contact Return Authorization</strong> <br />
+                                            MIDWEST DISTRIBUTION INC <br />
+                                             <br />
+                                            
+                                        </div>
+                                        <div class="col-4">
+                                            Dropship Address(es) <br />
+                                            MIDWEST DISTRIBUTION INC <br />
+                                             <br />
+                                              
+                                            <br>
+                                            Contact: Faith Crane <br />
+                                            Phone: 816-246-2149 <br />
+                                            Email: MARISSA@PSSIMAIL.COM<br />
+                                            FAX: <br />
+                                            COMMENTS:  <br />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                        </div>
+                        <!--Vendor Info End-->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<script src="/WhItemDetail/bundles/app?v=C3R5JOKYuvEX9OaPBaL2PAnXXzeIot5uciJOcQOb3Fs1"></script>
+
+<script>
+    var _onOderDetailsUrl = '/WhItemDetail/ItemDetail/GetOnOrderDetails';
+    var _quantityOnOderDetailsUrl = '/WhItemDetail/ItemDetail/GetQuantityOnOrderDetails';
+    var _addToDropshipCartUrl = '/WhItemDetail/DropshipCart/AddToDropshipCart';
+    var _updateDropshipCartUrl = '/WhItemDetail/DropshipCart/DropshipUpdateCartQuantity';
+    var _addToRscCartUrl = '/WhItemDetail/RSCCart/AddtoCartOrWish';
+    var _createBasketUrl = '/WhItemDetail/RSCCart/CreateNewUserBasket';
+    var _updateRscCartQuantityUrl = '/WhItemDetail/RSCCart/UpdateQty';
+    var _updateDefaultCartUrl = '/WhItemDetail/RSCCart/ChangeDefaultBasket';
+    var _checkAddToCartPermissionsUrl = '/WhItemDetail/ItemDetail/CheckAddToCartPermissions';
+    var _checkAllocationUrl = '/WhItemDetail/ItemDetail/CheckAllocationLimit';
+    var _itemDetailViewModel = {"PurchaseHistory":[],"ItemDetail":{"TotalRecordCount":0,"StatusMessage":null,"ErrorList":null,"VendorOrderMultipleTierTwoQuantity":null,"ExpandedDescription":"Liquid IV Lemon-Lime Drink Mix 0.56 oz","MaterialDescription":"DRINK MIX LEMON LIME 3PK","Upc":null,"ReplacementSku":null,"HeroSku":null,"ManufactureNumber":"LVM0301","VendorName":"MIDWEST DISTRIBUTION INC","VendorCode":"55882","VendorCost":4.620000000,"VendorCasePack":6,"VendorOrderMultiple":6,"VendorOrderMultipleCost":27.720000000,"VendorOrderMultipleWeight":0.840,"VendorUnitOfMeasure":"BX/3","Savings":24.755700325732899022801302930,"OrderMultipleCost":36.84,"EachCost":6.14,"RegularEachCost":0,"RegularOrderMultipleCost":0,"EndDate":null,"OrderMultiple":6,"OrderMultipleWeight":0.840,"CasePack":6,"StockIndicator":"In Stock","Retail":"8.99","LongDescription":"Brand Name: Liquid IV *Flavor: Lemon-Lime *Product Type: Drink Mix *Container Size: 0.56 oz *Packaging Type: Pouch *Number in Package: 3 pk *Product Form: Powder","UpcList":["850021474744  "],"PrimaryUpc":"850021474744   ","PrimaryImageURL":"https://images.ejdportal.com/60/62/6062475_A.eps_High.jpg","ImageUrlList":[{"HigherResolutionImageURL":"https://images.ejdportal.com/60/62/6062475_A.eps_High.jpg","ThumbnailImageURL":"https://images.ejdportal.com/60/62/6062475_A.eps_Thumb.jpg","MediumResolutionImageURL":"https://images.ejdportal.com/60/62/6062475_A.eps_Med.jpg","SequenceNumber":0,"PrimaryFlag":"Y","IsPrimary":true},{"HigherResolutionImageURL":"https://images.ejdportal.com/60/62/6062475_A_V1.eps_High.jpg","ThumbnailImageURL":"https://images.ejdportal.com/60/62/6062475_A_V1.eps_Thumb.jpg","MediumResolutionImageURL":"https://images.ejdportal.com/60/62/6062475_A_V1.eps_Med.jpg","SequenceNumber":1,"PrimaryFlag":"N","IsPrimary":false}],"QuantityOnOrder":"0","IsFutureItem":false,"IsRscAvailable":true,"IsDropshipAvailable":false,"RscQuantity":300,"StatusCode":"A","CompetitiveRetailAmount":7.99,"StandardRetailAmount":8.99,"NonCompetitiveRetailAmount":9.59,"RestrictedStockNumber":null,"NonReturnable":"No","TQuantityBuys":[],"Restrictions":null,"Restricted":false,"CustomerStockNumber":"","ExpectedArrivalDate":"\/Date(1789534800000)\/","OrderIssueCode":"B","UnitOfMeasure":"BX/3","RetailUnit":6.000,"IncentiveEligibilityFlag":"","Velocity":"B","DefectiveGoodsCode":"C ","CountryOfOrigin":"USA","VariableOmFlag":"N","PalletQuantity":"","RetailLevelCode":"1","StoreRetailAmount":8.99,"MsuRetailAmount":0.00,"CustomerCostCode":null,"EachWeight":0.140,"EachWeightUnitOfMeasure":"LB","RomanceText":"Hydration Multiplier is a great-tasting, non-GMO electrolyte drink mix powered by CTT to deliver hydration to the bloodstream faster. With a sunny mix of citrus notes, Lemon Lime is equal parts zesty and refreshing.","BoxContentText":"","FillRscCode":"T","FillRscSite":"TX03","Hazmat":"No","Allocation":"","TariffCode":"2106906785","IsFromOtherWh":false,"Hierarchy":{"DepartmentCode":"008","Department":"Home and Decor","CateogryCode":"0109","Cateogry":"Food and Beverage","SubCategoryCode":"01007","SubCategory":"Drink Mixes"},"AllocQoo":0.000,"Prop65Flag":"N","Prop65Message":null,"CentralFillFl":"N","CdxFillFl":"N","WarrantyLink":null,"ManualLink":null,"FillRscNameWithState":"Dallas, TX","VideoUrlList":[],"ProductFeatures":[{"FeatureNumber":"Feature 1","FeatureText":"Hydrates faster than water alone"},{"FeatureNumber":"Feature 2","FeatureText":"5 essential vitamins B3, B5, B6, B12 and vitamin C"},{"FeatureNumber":"Feature 3","FeatureText":"Non-GMO and no artificial ingredients"}],"MsuRetailMargin":"","StoreRetailMargin":"31.7%","CompetitiveRetailMargin":"23.2%","MarketRetailMargin":"31.7%","PremiumRetailMargin":"36.0%","NonStockFlag":null,"IsOnPromotion":false},"VendorInfo":{"TotalRecordCount":0,"StatusMessage":null,"ErrorList":null,"VendorName":"MIDWEST DISTRIBUTION INC","VendorNumber":"0000055882","Street":null,"City":null,"Region":null,"NameOfCountry":"USA","PostalCode":null,"ContactReturnAuthorizationTelephone":null,"Email":"MARISSA@PSSIMAIL.COM","VendorWebAddress":null,"ContactReturnAuthorizationFax":null,"DropshipContact":"Faith Crane","DropshipTelephone":"816-246-2149","DropshipFax":null,"BuyerCode":"06I","FrieghtTerms":null,"MinimumOrderRequirement":"$200.00","Dating":"030","SpecialDatingEndDate":null,"IsVendorToDateSpecified":false,"PpdFrieghtMinimum":null,"PpdFrieght":0.000,"IsPpdFrieghtSpecified":true,"LeadTime":"004","DepartmentCode":null,"DefectiveGoodsCode":"C","VendorWillCreditCustomerForReturnFreight":null,"DefectiveGoodsAddressOne":null,"DefectiveGoodsAddressTwo":null,"DefectiveGoodsCity":null,"DefectiveGoodsPostalCode":null,"DefectiveGoodsRegion":null,"ReturnFreightCollectToVendor":null,"ReturnFreightPrepaidToVendor":null,"VendorDepartments":["Home and Decor"],"BidCommodity":null},"IsDsOrderDiscountAvailable":false,"UserDefaultCart":"0001809818","IsFromOtherWh":false,"hasRetailPermission":"Y","hasCostPermission":"Y","FreightTerms":null};
+    var _orderMultiple = parseInt(6);
+    var _vendorItemsQueryKeyJson = '%7b%22CurrentPage%22%3a0%2c%22QueryText%22%3a%22%22%2c%22FilterQuery%22%3anull%2c%22MinMatch%22%3anull%2c%22CustomerGroup%22%3anull%2c%22CustomerReference%22%3anull%2c%22CustomerCompany%22%3anull%2c%22RSC_CD%22%3anull%2c%22PricingGroup%22%3anull%2c%22StoreNumber%22%3anull%2c%22FacetList%22%3anull%2c%22Prefilter%22%3a%5b%22Vendor%3aMIDWEST+DISTRIBUTION+INC%22%5d%2c%22SortBy%22%3anull%2c%22StartIndex%22%3a0%2c%22ResultsPerPage%22%3a0%2c%22IsTypeAheadGrouped%22%3afalse%2c%22IsSelectedFromTypeAhead%22%3afalse%2c%22IsSelectedFromRelated%22%3afalse%2c%22DisplayBmcIncentive%22%3anull%2c%22TypeaheadField%22%3a%22Vndr_Tx%22%2c%22SearchPageAction%22%3anull%2c%22Related%22%3anull%2c%22QuantityBuyFlag%22%3anull%2c%22UserId%22%3anull%2c%22UserCode%22%3anull%2c%22BrowseCatalogFlag%22%3anull%2c%22NewItemFlag%22%3anull%2c%22CanceltemFlag%22%3anull%2c%22ZeroResultsFlag%22%3anull%2c%22IsMobileDevice%22%3afalse%2c%22IsSpellCheckOff%22%3afalse%2c%22IsEjdHierarchySearch%22%3afalse%7d';
+    var _departmentFacetQueryKeyJson = '%7b%22CurrentPage%22%3a0%2c%22QueryText%22%3a%22*%3a*%22%2c%22FilterQuery%22%3anull%2c%22MinMatch%22%3anull%2c%22CustomerGroup%22%3anull%2c%22CustomerReference%22%3anull%2c%22CustomerCompany%22%3anull%2c%22RSC_CD%22%3a%22T%22%2c%22PricingGroup%22%3anull%2c%22StoreNumber%22%3anull%2c%22FacetList%22%3anull%2c%22Prefilter%22%3a%5b%22Department%3a008+-+Home+and+Decor%22%5d%2c%22SortBy%22%3anull%2c%22StartIndex%22%3a0%2c%22ResultsPerPage%22%3a0%2c%22IsTypeAheadGrouped%22%3afalse%2c%22IsSelectedFromTypeAhead%22%3afalse%2c%22IsSelectedFromRelated%22%3afalse%2c%22DisplayBmcIncentive%22%3anull%2c%22TypeaheadField%22%3anull%2c%22SearchPageAction%22%3anull%2c%22Related%22%3anull%2c%22QuantityBuyFlag%22%3anull%2c%22UserId%22%3anull%2c%22UserCode%22%3anull%2c%22BrowseCatalogFlag%22%3a%22Y%22%2c%22NewItemFlag%22%3anull%2c%22CanceltemFlag%22%3anull%2c%22ZeroResultsFlag%22%3anull%2c%22IsMobileDevice%22%3afalse%2c%22IsSpellCheckOff%22%3afalse%2c%22IsEjdHierarchySearch%22%3afalse%7d' ;
+    var _categoryFacetQueryKeyJson = '%7b%22CurrentPage%22%3a0%2c%22QueryText%22%3a%22*%3a*%22%2c%22FilterQuery%22%3anull%2c%22MinMatch%22%3anull%2c%22CustomerGroup%22%3anull%2c%22CustomerReference%22%3anull%2c%22CustomerCompany%22%3anull%2c%22RSC_CD%22%3a%22T%22%2c%22PricingGroup%22%3anull%2c%22StoreNumber%22%3anull%2c%22FacetList%22%3anull%2c%22Prefilter%22%3a%5b%22Department%3a008+-+Home+and+Decor%22%2c%22Category%3a008-0109+-+Food+and+Beverage%22%5d%2c%22SortBy%22%3anull%2c%22StartIndex%22%3a0%2c%22ResultsPerPage%22%3a0%2c%22IsTypeAheadGrouped%22%3afalse%2c%22IsSelectedFromTypeAhead%22%3afalse%2c%22IsSelectedFromRelated%22%3afalse%2c%22DisplayBmcIncentive%22%3anull%2c%22TypeaheadField%22%3anull%2c%22SearchPageAction%22%3anull%2c%22Related%22%3anull%2c%22QuantityBuyFlag%22%3anull%2c%22UserId%22%3anull%2c%22UserCode%22%3anull%2c%22BrowseCatalogFlag%22%3a%22Y%22%2c%22NewItemFlag%22%3anull%2c%22CanceltemFlag%22%3anull%2c%22ZeroResultsFlag%22%3anull%2c%22IsMobileDevice%22%3afalse%2c%22IsSpellCheckOff%22%3afalse%2c%22IsEjdHierarchySearch%22%3afalse%7d';
+    var _subCategoryFacetQueryKeyJson = '%7b%22CurrentPage%22%3a0%2c%22QueryText%22%3a%22*%3a*%22%2c%22FilterQuery%22%3anull%2c%22MinMatch%22%3anull%2c%22CustomerGroup%22%3anull%2c%22CustomerReference%22%3anull%2c%22CustomerCompany%22%3anull%2c%22RSC_CD%22%3a%22T%22%2c%22PricingGroup%22%3anull%2c%22StoreNumber%22%3anull%2c%22FacetList%22%3anull%2c%22Prefilter%22%3a%5b%22Department%3a008+-+Home+and+Decor%22%2c%22Category%3a008-0109+-+Food+and+Beverage%22%2c%22Sub-category%3a008-0109-01007+-+Drink+Mixes%22%5d%2c%22SortBy%22%3anull%2c%22StartIndex%22%3a0%2c%22ResultsPerPage%22%3a0%2c%22IsTypeAheadGrouped%22%3afalse%2c%22IsSelectedFromTypeAhead%22%3afalse%2c%22IsSelectedFromRelated%22%3afalse%2c%22DisplayBmcIncentive%22%3anull%2c%22TypeaheadField%22%3anull%2c%22SearchPageAction%22%3anull%2c%22Related%22%3anull%2c%22QuantityBuyFlag%22%3anull%2c%22UserId%22%3anull%2c%22UserCode%22%3anull%2c%22BrowseCatalogFlag%22%3a%22Y%22%2c%22NewItemFlag%22%3anull%2c%22CanceltemFlag%22%3anull%2c%22ZeroResultsFlag%22%3anull%2c%22IsMobileDevice%22%3afalse%2c%22IsSpellCheckOff%22%3afalse%2c%22IsEjdHierarchySearch%22%3afalse%7d';
+    var _stockNumber = '6062475';
+    var _storeNumber = '34533';
+    var _disableInteractivity = 'N';
+    var _productSearchUrl = 'https://ejdportal.com/WhProductSearch/ProductResults.aspx?q=';
+    var _reportDataErrorUrl = 'https://ejdportal.com/WhEvaluate/Evaluate/ReportDataError.aspx?sku=';
+    var _promoUrl = 'https://ejdportal.com/WhEventPlanner/EventSearchResults.aspx?searchType=StockNumber&amp;q=';
+    var _groupByArea = 'EJDProduction';
+    var _groupBySite = 'ejd';
+    var _isFromSearch = 'True';
+    var _dropshipOrderDiscountUrl = '/WhItemDetail/ItemDetail/GetDropshipOrderDiscount';
+    var _currentShipMethod = "RSC Order";
+    var _enteredQuantity;
+    var _newQuantity;
+    var gbTracker = null;
+    let customerView;
+
+    $(document).ready(function () {
+        if (_isFromSearch === "True" && _groupByArea !== "" && _groupBySite !== "") {
+            gbTracker = new GbTracker("acehardware", _groupByArea);
+            gbTracker = SetupGbTracker(gbTracker);
+            gbTracker.setSite(_groupBySite);
+            GroupByViewProductBeacon(gbTracker);
+        }
+        let isRscAvailable = _itemDetailViewModel.ItemDetail.IsRscAvailable;
+        let isDropshipAvailable = _itemDetailViewModel.ItemDetail.IsDropshipAvailable;
+        let orderMultiple = _itemDetailViewModel.ItemDetail.OrderMultiple;
+        let dropshipOrderMultiple = _itemDetailViewModel.ItemDetail.VendorOrderMultiple;
+        if ((!isObjectNullOrEmpty(isRscAvailable) && isRscAvailable === true && !isObjectNullOrEmpty(orderMultiple) && _disableInteractivity == "N") || (!isObjectNullOrEmpty(isDropshipAvailable) && isDropshipAvailable === false && _disableInteractivity == "Y" )) {
+            $("#spnCartQuantity").text(orderMultiple);
+        }
+        else if (!isObjectNullOrEmpty(isRscAvailable) && isRscAvailable === false && !isObjectNullOrEmpty(isDropshipAvailable) && isDropshipAvailable === true && !isObjectNullOrEmpty(dropshipOrderMultiple)) {
+            $("#spnCartQuantity").text(dropshipOrderMultiple);
+        }
+        $("#btnStepperMinus").prop("disabled", true);
+
+        if ($('.customerSkuContainer').length === 0) {
+            $('.skuContainer').addClass('ms-3');
+        }
+        if (!isObjectNullOrEmpty(isDropshipAvailable) && isDropshipAvailable === false && _disableInteractivity == "Y" ) {
+            let shoppingCartDropdown = $("#ShoppingCartDropdown").data("kendoDropDownList");
+            shoppingCartDropdown.readonly(true);
+            $("#ShoppingCartDropdown .k-input-md .k-input-button, .k-input-md .k-spinner-increase, .k-input-md .k-spinner-decrease, .k-picker-md .k-input-button, .k-picker-md .k-spinner-increase, .k-picker-md .k-spinner-decrease").css("display", "none");
+            $(".k-picker-solid").css("height", "34.7px");
+            $(".k-picker-solid").css("background", "#D1D1D1");
+            $(".k-picker-solid").css("color", "#003A5C");
+        }
+        customerView = localStorage.getItem("CustomerMode");
+        if (customerView != null && customerView == "ON") {
+            CustomerViewOnToggle();
+        }
+        else {
+            CustomerViewOffToggle();
+        }
+        window.addEventListener('storage', function (e) {
+            if (e.key === "CustomerMode") {
+                if (e.newValue == "ON") {
+                    CustomerViewOnToggle();
+                }
+                else {
+                    CustomerViewOffToggle();
+                }
+            }
+        });
+    });
+
+    function CustomerViewOnToggle() {
+        $('.cardBox .costBox .amount').length && $('.cardBox .costBox .amount').hide();
+        $('.cardBox .dropshipBox.dropshipCostBox .amount').length && $('.cardBox .dropshipBox.dropshipCostBox .amount').hide();
+        $('.evalCostTd').length && $('.evalCostTd').css('visibility', 'hidden');
+        $('.eachCostTd').length && $('.eachCostTd').hide();
+        $('.omCostTd').length && $('.omCostTd').hide();
+        $('.vendorOmCostTd').length && $('.vendorOmCostTd').hide();
+        $('.bmas-cost-column').addClass('hide-cost-column');
+    }
+    function CustomerViewOffToggle() {
+        if (_itemDetailViewModel.hasCostPermission == "Y") {
+            $('.cardBox .costBox .amount').length && $('.cardBox .costBox .amount').show();
+            $('.cardBox .dropshipBox.dropshipCostBox .amount').length && $('.cardBox .dropshipBox.dropshipCostBox .amount').show();
+            $('.evalCostTd').length && $('.evalCostTd').css('visibility', 'visible');
+            $('.eachCostTd').length && $('.eachCostTd').show();
+            $('.omCostTd').length && $('.omCostTd').show();
+            $('.vendorOmCostTd').length && $('.vendorOmCostTd').show();
+            $('.bmas-cost-column').removeClass('hide-cost-column');
+        }
+    }
+</script>
+
+    </div>
+</body>
+</html>
